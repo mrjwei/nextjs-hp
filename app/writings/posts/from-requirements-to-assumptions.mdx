@@ -1,58 +1,59 @@
 ---
 title: "From Requirements to Assumptions: A Better Way to Build Products"
 publishedAt: "2026-04-23"
+updatedAt: "2026-12-02"
 summary: "Imagine this: as a UI/UX designer, you spend a month gathering stakeholder input, mapping the problem space, and crafting what feels like a thorough, bulletproof set of requirements, only to be told they've changed. So you start over, not knowing whether they'll change again. Meanwhile, nothing gets built. No users see anything. No one learns anything."
 tags: ["design", "process"]
 ---
 
-- [Assume, learn, and improve](#assume-learn-andimprove)
-- [Where the tension is most visible: Japan's SMEs](#where-the-tension-is-most-visible-japanssmes)
-- [The shift worth making](#the-shift-worthmaking)
+- [Assume, learn, and improve](#assume-learn-and-improve)
+- [Where the tension is most visible: Japan's SMEs](#where-the-tension-is-most-visible-japans-smes)
+- [The shift worth making](#the-shift-worth-making)
 - [References](#references)
 
 Imagine this: as a UI/UX designer, you spend a month gathering stakeholder input, mapping the problem space, and crafting what feels like a thorough, bulletproof set of requirements, only to be told they've changed. So you start over, not knowing whether they'll change again. Meanwhile, nothing gets built. No users see anything. No one learns anything.
 
-This is how requirement-driven development works, and it is fundamentally broken. Teams spend disproportionate time perfecting specifications instead of experimenting, learning, and iterating. As Jeff Gothelf and Josh Seiden argue in Lean UX, an obsession with rigid requirements leads to missed market opportunities and delayed releases. But there's a deeper problem: any implemented requirement is still subject to user testing, and when users push back, the requirements change anyway. Which means requirements were never facts to begin with; they were assumptions dressed up in formal language. The difference is that requirements prioritise exhaustiveness and the illusion of certainty, while assumptions prioritise learning.
+This is how requirement-driven development works, and it is fundamentally broken. Teams spend disproportionate time perfecting specifications instead of experimenting, learning, and iterating. As Jeff Gothelf and Josh Seiden argue in *Lean UX*, an obsession with rigid requirements leads to missed market opportunities and delayed releases. Worse, any implemented requirement still faces users—and when they push back, it changes anyway. Requirements were never facts; they were assumptions dressed up in formal language. The difference is that requirements prioritise exhaustiveness and the illusion of certainty, while assumptions prioritise learning. That doesn't make specifications useless; as Patrick Neeman argues in [UX Collective](https://uxdesign.cc/prototypes-have-always-been-the-most-effective-specification-10162107b2ee), it simply changes where they sit in the sequence—from a prediction about an untouched system to a record of what building it actually settled.
 
-## Assume, learn, and improve
+## Assume, learn, and improve
 
 Organisations that embrace this honestly get a competitive edge. Amazon is the clearest example. Their teams work backwards, starting from a hypothetical press release rather than a requirements document, because they know that the best way to understand what to build is to imagine it shipped, not to specify it in advance. They deploy to production every second, which means their learning loop is extraordinarily short and every experiment generates real signal.
 
-At the process level, Basecamp's Shape Up methodology makes the same argument more concretely. Rather than asking "how long will this take?", which presupposes a known scope, teams ask "how much is this idea worth?" That time budget, which Shape Up calls an appetite, then shapes what gets built, not the other way around. The scope is deliberately left variable, which means teams make trade-offs and discover what actually matters rather than executing a predetermined spec. The result is that assumptions get tested inside the build cycle itself, continuously, rather than front-loaded into a document that the team then defends.
+At the process level, Basecamp's Shape Up methodology makes the same argument more concretely. Rather than asking "how long will this take?", which presupposes a known scope, teams ask "how much is this idea worth?" That time budget, which Shape Up calls an appetite, shapes what gets built, not the other way around. Scope is deliberately left variable, so teams make trade-offs and discover what actually matters rather than executing a predetermined spec. Assumptions get tested inside the build cycle itself, continuously, rather than front-loaded into a document that the team then defends.
 
 <figure style={{ textAlign: "center" }}>
-  <img
-    src="/from-requirements-to-assumptions/table.png"
-    alt=""
-    style={{ marginBottom: "8px" }}
-  />
+  <img src="/from-requirements-to-assumptions/table.png" alt="Table comparing requirements and assumptions" style={{ marginBottom: "8px" }} />
   <figcaption>Comparing requirements and assumptions</figcaption>
 </figure>
 
-The timing has never been better for the shift. Historically, the cost argument for requirements made some sense: prototyping was slow, building was expensive, and mistakes were hard to undo. So teams front-loaded their thinking into specifications before committing to development. That calculus has collapsed. AI has made prototyping fast and experimentation cheap. The bottleneck is no longer execution; it's the quality of your thinking. Teams that are still spending weeks on requirements documents are optimising for a constraint that no longer exists.
+The timing has never been better for the shift. Historically, front-loading specifications made economic sense: building was expensive, writing was cheap, and mistakes were costly to undo. That calculus has collapsed. AI has turned a working prototype into an afternoon's work for a designer, product manager, or engineer alike. In [UX Tools' *State of Prototyping: Spring 2026*](https://survey.uxtools.co/) survey of 1,478 designers and builders, 59.1% had built their own tool, app, or utility with AI in the previous six months. When anyone can put a clickable version in front of a team before a requirements review even happens, the bottleneck is no longer execution—it's the quality of your thinking. Teams still spending weeks on upfront specs are optimising for a constraint that no longer exists.
 
-## Where the tension is most visible: Japan's SMEs
+## Where the tension is most visible: Japan's SMEs
 
 Organisational culture shapes how readily teams can make this shift, and few contexts illustrate the tension more clearly than SMEs in Japan.
 
-Consensus-driven decision-making is deeply embedded in Japanese workplace culture. In practice, this means that before any idea moves forward, it typically needs to travel through multiple layers of discussion and sign-off. The effect on product development is predictable: exhaustive requirements become a form of organisational protection. A detailed spec isn't just a planning tool; it's evidence that due diligence was done, that risk was considered, that no one acted unilaterally. Deviating from that process feels not just inefficient but culturally inappropriate.
+Consensus-driven decision-making is deeply embedded in Japanese workplace culture. Before any idea moves forward, it typically travels through multiple layers of discussion and sign-off. The effect on product development is predictable: exhaustive requirements become a form of organisational protection. A detailed spec isn't just a planning tool; it's evidence that due diligence was done, that risk was considered, and that no one acted unilaterally. Deviating from that process feels not just inefficient but culturally inappropriate.
 
-I experienced this directly working at SMEs in Japan. Design briefs frequently arrived not from user research but from sales teams or management, filtered through several layers of interpretation before reaching the designer. By the time a "requirement" landed on my desk, it had often already been debated, adjusted, and consensus-stamped, which made questioning it feel like reopening a closed door. The result was a process optimised for internal alignment rather than user learning.
+I experienced this directly working at SMEs in Japan. Design briefs frequently arrived not from user research but from sales teams or management, filtered through several layers of interpretation before reaching the designer. By the time a "requirement" landed on my desk, it had often already been debated, adjusted, and consensus-stamped, making any pushback feel like reopening a closed door. The result was a process optimised for internal alignment rather than user learning.
 
-This is where the assumption-first approach becomes not just appealing but necessary. When requirements originate from sales teams rather than research, they are already assumptions - just unacknowledged ones. Making that honesty explicit changes the conversation. Instead of asking "did we get the requirements right?", the team starts asking "what did we learn, and what do we do next?" That's a question any stakeholder can engage with, regardless of their design literacy.
+This is where the assumption-first approach becomes necessary. When requirements originate from sales teams rather than research, they are already assumptions—just unacknowledged ones. Naming them honestly shifts the conversation from "did we get the requirements right?" to "what did we learn, and what do we do next?" Putting a clickable prototype on the table accelerates that shift: it turns a debate over hypotheticals into an observation about something everyone can test. Crucially for high-consensus organisations, flipping the sequence still gives management the written record they need for alignment and due diligence—it simply grounds that sign-off in observed behaviour rather than pre-build speculation.
 
-The other structural reality in Japan's SMEs is that dedicated UX functions are rare. There is often no researcher, no strategist, no one whose job is to validate ideas before they become specifications. In that vacuum, the assumption-first model isn't a methodology choice; it's a survival skill. Small, cheap experiments fill the role that formal research would play in larger organisations, and they do it faster.
+The other structural reality in Japan's SMEs is that dedicated UX functions are rare. Without a researcher or strategist to validate ideas beforehand, small, cheap experiments become a survival skill. Rather than treating discovery as a formal upfront phase, quick prototypes let small teams adopt a lighter version of Teresa Torres's [continuous discovery](https://www.producttalk.org/glossary-discovery-continuous-discovery/)—weekly customer touchpoints where users react to something real instead of imagining a written brief.
 
-With the cost of experimentation now dramatically lower thanks to AI tooling, the practical barriers that once justified front-loading requirements have largely disappeared. The cultural ones remain, but they're not insurmountable. The shift begins when teams recognise that their requirements were always assumptions. The only question is whether those assumptions get tested before or after something gets built.
+The practical barriers that once justified front-loading requirements have largely disappeared. The cultural ones remain, but they aren't insurmountable. The shift begins the moment a team admits its requirements were always assumptions—leaving only one question: whether to test them before or after something gets built.
 
-## The shift worth making
+## The shift worth making
 
-Requirements and assumptions are not as different as we've been taught. Both represent a team's best current understanding of what to build. The difference is honesty and speed.
-Treating your best thinking as an assumption rather than a requirement doesn't weaken your process. It frees the team to test earlier, learn faster, and change direction without the psychological weight of admitting a specification was wrong. You're not revising a spec; you're updating your understanding. In high-consensus cultures especially, that reframe matters: it transforms what could feel like failure into what it actually is - progress.
-The tools now exist to make experimentation fast and cheap. The remaining work is cultural and cognitive: learning to hold your best ideas lightly enough to let users tell you whether you're right.
-That's not a compromise on rigour. It's what rigour actually looks like.
+Requirements and assumptions are not as different as we've been taught; both represent a team's best current understanding of what to build. Treating that understanding as an assumption frees the team to test earlier, learn faster, and change direction without the psychological weight of admitting a spec was wrong. In high-consensus cultures especially, that reframe matters: you're not revising a failed specification—you're updating your understanding.
+
+Prototyping first does require its own discipline. A fast AI prototype answers the question you asked while quietly making dozens of unexamined choices—empty states, error paths, data models, and accessibility. A rendered screen feels far more settled than a paragraph in a document, making it easy for defaults to slip straight into production. Notably, in the same [UX Tools survey](https://survey.uxtools.co/), nearly a third of designers (32.8%) said they trust AI output for production *with* a review pass, while only 1.4% trust it without oversight. Treating prototypes as assumptions means auditing what the tool decided on your behalf before locking anything in.
+
+The tools now exist to make experimentation fast and cheap. The remaining work is cultural and cognitive: holding your best ideas lightly enough to let users—and careful review—tell you whether you're right. That's not a compromise on rigour. It's what rigour actually looks like.
 
 ## References
 
-- Gothelf, J. & Seiden, J. - Lean UX (3rd ed., O'Reilly, 2021)
-- Singer, R. - Shape Up: Stop Running in Circles and Ship Work that Matters (Basecamp, 2019) - available free at basecamp.com/shapeup
+- Gothelf, J. & Seiden, J. — *Lean UX* (3rd ed., O'Reilly, 2021)
+- Singer, R. — *Shape Up: Stop Running in Circles and Ship Work that Matters* (Basecamp, 2019) — available free at basecamp.com/shapeup
+- Torres, T. — [Continuous Discovery](https://www.producttalk.org/glossary-discovery-continuous-discovery/) (Product Talk / *Continuous Discovery Habits*)
+- UX Tools — [State of Prototyping: Spring 2026](https://survey.uxtools.co/) (2026)
+- Neeman, P. — [Prototypes have always been the most effective specification—especially with AI](https://uxdesign.cc/prototypes-have-always-been-the-most-effective-specification-10162107b2ee) (UX Collective, Nov 2026)
