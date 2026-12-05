@@ -42,8 +42,11 @@ function applyFilterToDom(track: string | null) {
     const value = el.getAttribute("data-work-track") || ""
     el.classList.toggle("hidden", !(!track || value === track))
   }
+  // Only the tier <section> elements, not the cards: each card wrapper also
+  // carries data-project-tier, and treating a card as a section would find no
+  // visible cards inside it and hide the card itself.
   const sections = Array.from(
-    document.querySelectorAll<HTMLElement>("[data-project-tier]")
+    document.querySelectorAll<HTMLElement>("section[data-project-tier]")
   )
   for (const section of sections) {
     const visibleInTier = section.querySelectorAll("[data-work-track]:not(.hidden)").length

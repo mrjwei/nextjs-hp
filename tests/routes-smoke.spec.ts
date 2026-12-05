@@ -212,8 +212,9 @@ test.describe("Filter pills and counts", () => {
       const restoredCards = await page.locator("[data-work-track]:not(.hidden)").count()
       expect(restoredCards).toBe(cardsCount)
 
-      await expect(page.locator('[data-project-tier="flagship"]')).toBeVisible()
-      await expect(page.locator('[data-project-tier="lab"]')).toBeVisible()
+      // Card wrappers also carry data-project-tier, so target the sections only.
+      await expect(page.locator('section[data-project-tier="flagship"]')).toBeVisible()
+      await expect(page.locator('section[data-project-tier="lab"]')).toBeVisible()
     })
   }
 
