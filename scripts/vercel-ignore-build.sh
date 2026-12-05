@@ -2,7 +2,7 @@
 # Vercel "Ignored Build Step" (wired up in vercel.json as ignoreCommand).
 # Exit 0 = skip the build (no deployment output is stored); exit 1 = build.
 #
-# Skips commits that change nothing the site is built from: Claude skills,
+# Skips commits that change nothing the site is built from: Antigravity skills,
 # GitHub workflows, docs/ plans and the repo's own Markdown files. Each
 # skipped build saves a full copy of the site in Deployment Storage.
 #
@@ -24,11 +24,11 @@ fi
 git rev-parse -q --verify "${base}^{commit}" >/dev/null || exit 1
 
 if git diff --quiet "$base" HEAD -- . \
-  ':(exclude).claude' \
+  ':(exclude).agents' \
   ':(exclude).github' \
   ':(exclude)docs' \
   ':(exclude)README.md' \
-  ':(exclude)CLAUDE.md'; then
+  ':(exclude)AGENTS.md'; then
   echo "Only non-site files changed since ${base}: skipping build."
   exit 0
 fi

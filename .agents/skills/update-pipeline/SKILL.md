@@ -7,7 +7,7 @@ description: Deploy edited, already-published posts from the Obsidian vault (~/p
 
 The companion of `publish-pipeline`. The vault note is the single source of truth: the author edits a published note in Obsidian and sets its `status` to `Updated` (a column in `Posts.base`). The note is final and clean, so its content goes into the post as is: no comparing, no proofreading. Anything else the run changes in a post's content (an `updateNote` instruction such as "refine the new part", alt text, an image, a build fix) is made in the note's working copy first and written back to the note after the merge, so the note keeps saying what its post says (publish-pipeline's SKILL.md, "Note and post stay in sync"). Each language's note is updated on its own; the other language changes only when `updateNote` asks for it (step 2), and then through its own note too.
 
-`P=${CLAUDE_SKILL_DIR}/../publish-pipeline`, the publish-pipeline skill's folder in this plugin; use the expanded path in commands (shared scripts: `queue.sh`, `fm.sh`, `sync.sh`, `links.mjs`, `refs.mjs`, `media.mjs`).
+The shared scripts are in `.agents/skills/publish-pipeline` (`queue.sh`, `fm.sh`, `sync.sh`, `links.mjs`, `refs.mjs`, `media.mjs`). In commands below, replace `$P` with `.agents/skills/publish-pipeline`; Antigravity does not provide a skill-specific path variable.
 
 ## Frontmatter
 
@@ -67,7 +67,7 @@ bash $P/queue.sh | awk -F'\t' '$1 == "update" || $1 == "invalid"'
 - Never commit anything from the vault.
 - Never run `media.mjs` on, or otherwise resize, recompress or convert, a file in the vault: it shrinks the copies in `public/` only.
 - `main` is protected: never commit to it, push to it or merge into it locally; the run's changes go in through its one PR.
-- Run from Claude Code on the Mac (the vault is local, and pushing needs its SSH key), with `gh` signed in (`gh auth status`). Staged posts that aren't live yet belong to `/publish-pipeline` (it restages edited Ready notes).
+- Run from Antigravity on the Mac (the vault is local, and pushing needs its SSH key), with `gh` signed in (`gh auth status`). Staged posts that aren't live yet belong to `/publish-pipeline` (it restages edited Ready notes).
 
 ## Report
 

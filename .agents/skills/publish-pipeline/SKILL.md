@@ -12,7 +12,7 @@ The Obsidian vault `~/projects/Notes` (attachments in `/assets`) is the single s
 Publishing is split between the Mac and the cloud, because only the Mac can reach the vault:
 
 - **On the Mac (this skill): stage.** Every Ready note is converted and merged to main as soon as it's Ready, whatever its `scheduledAt`. A post dated after today is *staged*: the site serves it as a "coming soon" placeholder (off listings, search, sitemap and RSS) until a build on or after its date. The note stays Ready, with `stagedHash` recording what was staged.
-- **In the cloud: go live.** `.github/workflows/scheduled-publish.yml` runs daily just after midnight (Australia/Brisbane) and rebuilds production through a Vercel deploy hook when a staged post is due. No Claude, no vault, no commit: the post's `publishedAt` is the schedule, so irregular dates need no cron changes.
+- **In the cloud: go live.** `.github/workflows/scheduled-publish.yml` runs daily just after midnight (Australia/Brisbane) and rebuilds production through a Vercel deploy hook when a staged post is due. No agent, no vault, no commit: the post's `publishedAt` is the schedule, so irregular dates need no cron changes.
 - **Back on the Mac: record.** The next run sees the note's date has passed (`live`) and finishes it: `publishedAt`, `status: Published`, `translated`.
 
 **Edits after staging.** Editing a staged Ready note's body or its post properties (title, summary, `scheduledAt`, `publishedAt`, `note`, …) makes its `stagedHash` stale; the next run restages it (`restage`), including a new date. Rescheduling is just changing `scheduledAt` and running the pipeline. To hold a staged post back, set a later `scheduledAt` (not Drafting: that would leave the staged post on main).
@@ -40,7 +40,7 @@ In the working copy, images use the translate stage's format (`stages/translate.
 | after-publish | the note just staged, a `live` note, or a `finish` note | records the post in the note (pipeline properties, `stagedHash`, filed under `Posts/`); once its date has come, marks it Published | `stages/after-publish.md` |
 | translate | a staged or Published original with `requireTranslate: true` | writes the translation note next to it, as Review or Ready | `stages/translate.md` |
 
-`P=${CLAUDE_SKILL_DIR}` is this skill's folder in the post-pipeline plugin: the scripts here and in `stages/` are written `$P/…`, and stage files are `$P/stages/<stage>.md`. Each Bash call starts fresh, so write the expanded path in every command. Run commands from the site repo's root (`~/projects/nextjs-hp`). Read a stage's file only when you're about to run it.
+This skill's folder is `.agents/skills/publish-pipeline`. In the commands below, replace `$P` with `.agents/skills/publish-pipeline`; Antigravity does not provide a skill-specific path variable. Run commands from the site repo's root (`~/projects/nextjs-hp`). Read a stage's file only when you're about to run it.
 
 ## Frontmatter
 
@@ -53,13 +53,13 @@ Set by the author:
 | `status` | One of `Drafting`, `Review` (a translation waiting for the author), `Ready`, `Updated` (a published note edited by the author: `/update-pipeline`), `Published`. | Not a pipeline note, though a note passed by path counts as Ready. Empty → Drafting. Several or unknown → invalid. |
 | `scheduledAt` | Queue order (earliest first) and the publish date unless `publishedAt` is set: the post is staged ahead and goes live on that day. A note staged late is still dated `scheduledAt` (and goes live at once if that day has passed). | Sorts last; the publish date is the day it's staged (live at once). |
 | `publishedAt` | Overrides the publish date. On a translation: always the original post's. | `scheduledAt`, else the publish day. |
-| `series` | Folder, e.g. `ai-agent`. A new folder starts a new series. | Claude decides (see "Series or project"). |
-| `project` | Project ID (one word, ≤12 chars, e.g. `Strobe`); lists the post under `/projects`. | Claude decides (see "Series or project"). |
+| `series` | Folder, e.g. `ai-agent`. A new folder starts a new series. | The agent decides (see "Series or project"). |
+| `project` | Project ID (one word, ≤12 chars, e.g. `Strobe`); lists the post under `/projects`. | The agent decides (see "Series or project"). |
 | `note` | `;`-separated instructions applied when publishing (e.g. `lead: true`, case-study fields, editing requests). | None. |
 | `requireTranslate` | Checkbox: translate after publishing. Explicitly `false` also makes the post single-language for placeholders and links. | false (but placeholders are made in both locales, see below) |
 | `reviewTranslation` | `flagged` / `always` / `never`, read from the original (see "Translation review"). | `flagged`; any other value → `flagged`, and report it. |
 | `title` | Post title. | The H1 opening the body, else the filename without a `✅` prefix. |
-| `summary` | Post summary. | Claude writes one. |
+| `summary` | Post summary. | The agent writes one. |
 | `lang` | `en` or `ja`. | Detected from the body; after-publish writes it. |
 | `sitePath` | Repo path of the post (a list for a note published as several posts), e.g. `app/writings/posts/ai-agent/<slug>.mdx`. Links note and post. Set by hand only to force a slug. | Derived by publish; written by after-publish, or by publish when it makes a placeholder for the note. |
 
@@ -117,7 +117,7 @@ A placeholder is a post with `placeholder: true`: a "coming soon" stand-in for a
 - **Manual run, no arguments**: the same, but ask instead of skipping when blocked or unsure. Nothing to do → say so.
 - **Manual run with note path(s)**: each note's next action from the table, regardless of queue order. A `scheduled` note → change nothing; say it's staged and goes live on that day. No paths and an empty queue → ask for a path.
 
-`run-board` (this plugin) runs finalise, this skill and `/update-pipeline` in turn, as the board needs. Run it after the finalise skill sets notes to Ready, and after editing a Ready note, so main matches the vault; in particular before going away, since the cloud can only make live what's already staged.
+The `run-board` skill follows finalise, this skill and update-pipeline in turn, as the board needs. Run it after the finalise skill sets notes to Ready, and after editing a Ready note, so main matches the vault; in particular before going away, since the cloud can only make live what's already staged.
 
 **Finish the row.** Whatever started the publish (the queue, a path, or a request like "fix it and publish it" in a conversation), an original's pipeline is its whole row in the table: publish → after-publish → translate when `requireTranslate: true` → publish and after-publish of the translation when it's Ready. It isn't done until then. A future date doesn't stop the row: the post and its translation are staged now and go live together on the date. Before reporting, rerun `queue.sh` and check that no line remains for a note this run touched other than `review`, `scheduled` or a blocked item named in the report.
 
@@ -133,7 +133,7 @@ The translate stage lists in `reviewFocus` only the spots that need a human. The
 - Never run `media.mjs` on, or otherwise resize, recompress or convert, a file in the vault: it shrinks the copies in `public/` only.
 - Never commit anything from the vault. Repo changes happen only in the publish stage, one branch and one pull request per published note.
 - `main` is protected: never commit to it, push to it or merge into it locally. Every change goes in through a PR merged with `gh pr merge` (`stages/publish.md` step 7).
-- Run from Claude Code on the Mac (the vault is only there, and the Cowork VM can't push via SSH or clear git lock files), with `gh` signed in (`gh auth status`); not signed in → blocked before any publish. Going live needs neither: it's the cloud workflow's job (see "Staged, then live").
+- Run from Antigravity on the Mac (the vault is only there, and remote sessions can't push via SSH or clear git lock files), with `gh` signed in (`gh auth status`); not signed in → blocked before any publish. Going live needs neither: it's the cloud workflow's job (see "Staged, then live").
 
 ## Report
 
