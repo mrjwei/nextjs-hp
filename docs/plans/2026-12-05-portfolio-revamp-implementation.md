@@ -46,15 +46,15 @@ Start **Step 0** and **Step 1** immediately; only the items marked **Needs input
 - **Branch:** `chore/step0-content-pruning-and-redirects`
 - **Mode:** Review-Driven (produce implementation plan artifact before editing)
 - **Tasks:**
-  - [ ] `git rm` EN (`app/writings/posts/`) + JA (`app/writings/posts-ja/`) MDX files and exclusive `public/<slug>/` assets for 21 retired posts:
+  - [x] `git rm` EN (`app/writings/posts/`) + JA (`app/writings/posts-ja/`) MDX files and exclusive `public/<slug>/` assets for 21 retired posts:
     - **Interlixir (1):** `my-lambda-couldnt-reach-the-cache-so-i-moved-the-api-into-a-container`
     - **Strobe AWS/Cognito (8):** `strobe-assistant-extending-strobe-with-an-ai-agent`, `migrating-a-traditional-monolithic-backend-to-a-cloud-native-serverless-microservices-architecture`, `strobe-assistant-part-1-aws-target-groups-and-application-load-balancer-alb`, `strobe-assistant-part-2-how-aws-ecs-glues-tasks-albs-target-groups-etc-together`, `strobe-assistant-part-3-acp-mcp-pipeline`, `four-things-called-username-an-email-vs-username-login-bug-in-amazon-cognito`, `sign-in-once-verify-anywhere-how-cognito-tokens-work`, `own-the-buffer-18-dead-lettered-photos`
     - **ML Lab 101 (8):** `ml-lab/cnn-kernels-and-convolution`, `ml-lab/cnn-receptive-fields`, `ml-lab/regularisation`, `ml-lab/understanding-the-roc-curve`, `ml-lab/autoencoders-from-the-inside-out`, `ml-lab/from-points-to-clouds-how-vaes-learn-to-generate`, `ml-lab/ask-match-blend-the-simple-idea-behind-transformer-attention`, `ml-lab/from-keeping-up-to-enjoying-it-how-ai-changed-the-way-i-study-machine-learning`
     - **Superseded / low-signal (4):** `ai-and-design/lost-in-translation-lost-in-context-my-first-try-at-google-stitch`, `ai-and-design/show-dont-tell-getting-claude-to-write-the-prompt-recraft-needed`, `ai-and-design/ai-productivity-gains-not-evenly-shared`, `ai-agent/llms-cant-run-code-how-tool-calling-actually-works`
-  - [ ] For the 3 retained RAG/eval notes (`measuring-retrieval-honestly-with-n-25`, `when-the-rag-corpus-is-user-generated`, `making-a-small-model-use-tools-and-the-15-second-url`), remove `project: Strobe` from EN+JA frontmatter and add 301s from `/projects/strobe/<slug>` and `/ja/projects/strobe/<slug>` to `/posts/<slug>` and `/ja/posts/<slug>`.
-  - [ ] Add 301 redirects in `next.config.js` for all retired slugs (EN, JA, series paths, `/projects/interlixir/*`, `/projects/strobe/*`) -> `/posts` or `/ja/posts`, and redirect `lost-in-translation-lost-in-context-my-first-try-at-google-stitch` -> `/posts/ai-and-design/one-spec-two-tools-claude-design-vs-google-stitch-on-a-real-project`.
-  - [ ] Audit remaining `app/writings/` files for broken cross-links to retired slugs; prune 0-post tags from `app/data/tags.json`.
-  - [ ] Update `highlights.projects` in `lib/content/profile.ts` to remove `Strobe`.
+  - [x] For the 3 retained RAG/eval notes (`measuring-retrieval-honestly-with-n-25`, `when-the-rag-corpus-is-user-generated`, `making-a-small-model-use-tools-and-the-15-second-url`), remove `project: Strobe` from EN+JA frontmatter and add 301s from `/projects/strobe/<slug>` and `/ja/projects/strobe/<slug>` to `/posts/<slug>` and `/ja/posts/<slug>`.
+  - [x] Add 301 redirects in `next.config.js` for all retired slugs (EN, JA, series paths, `/projects/interlixir/*`, `/projects/strobe/*`) -> `/posts` or `/ja/posts`, and redirect `lost-in-translation-lost-in-context-my-first-try-at-google-stitch` -> `/posts/ai-and-design/one-spec-two-tools-claude-design-vs-google-stitch-on-a-real-project`.
+  - [x] Audit remaining `app/writings/` files for broken cross-links to retired slugs; prune 0-post tags from `app/data/tags.json`.
+  - [x] Update `highlights.projects` in `lib/content/profile.ts` to remove `Strobe`.
 - **Verification:** Green `npm run lint && npm run typecheck && npm run build` (including `scripts/check-post-urls.mjs`); diff summary of removed files, redirects, and pruned tags.
 
 ---
