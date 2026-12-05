@@ -345,8 +345,9 @@ export function WritingsTagFilter({
   children: React.ReactNode
   lang?: Lang
 }) {
-  const labels = copy[lang]
-  const knownTags = useMemo(() => new Set(tags.map((t) => t.value)), [tags])
+  const labels = copy[lang] ?? copy.en
+  const visibleTags = useMemo(() => tags.filter((t) => t.count > 0), [tags])
+  const knownTags = useMemo(() => new Set(visibleTags.map((t) => t.value)), [visibleTags])
 
   const [selectedTags, setSelectedTags] = useState<string[]>([])
   const [visibleCount, setVisibleCount] = useState(totalCount)
@@ -449,8 +450,8 @@ export function WritingsTagFilter({
 
   const selected = new Set(selectedTags)
   const labelByValue = useMemo(
-    () => new Map(tags.map((t) => [t.value, t.label])),
-    [tags]
+    () => new Map(visibleTags.map((t) => [t.value, t.label])),
+    [visibleTags]
   )
 
   return (
@@ -462,7 +463,7 @@ export function WritingsTagFilter({
 
         <h2 className="eyebrow mb-4">{labels.filterByTag}</h2>
         <TagList
-          tags={tags}
+          tags={visibleTags}
           selected={selected}
           totalCount={totalCount}
           onToggle={toggleTag}
@@ -479,7 +480,7 @@ export function WritingsTagFilter({
           <div className="block lg:hidden mb-4">
             <SeriesList series={series} basePath={basePath} variant="mobile" t={labels} />
             <TagList
-              tags={tags}
+              tags={visibleTags}
               selected={selected}
               totalCount={totalCount}
               onToggle={toggleTag}

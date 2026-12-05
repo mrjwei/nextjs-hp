@@ -50,14 +50,25 @@ function parseTrackFromSearch(search: string): string | null {
 
 export function WorkTrackFilter({
   tracks,
+  totalCount,
   lang = "en",
 }: {
   tracks: TTrackFacet[]
+  totalCount?: number
   lang?: Lang
 }) {
-  const t = copy[lang]
-  const labels = trackLabel[lang]
-  const knownTracks = useMemo(() => new Set(tracks.map((f) => f.value)), [tracks])
+  const t = copy[lang] ?? copy.en
+  const labels = trackLabel[lang] ?? trackLabel.en
+  const visibleTracks = useMemo(
+    () => tracks.filter((facet) => facet.count > 0),
+    [tracks]
+  )
+  const knownTracks = useMemo(
+    () => new Set(visibleTracks.map((f) => f.value)),
+    [visibleTracks]
+  )
+  const allCount =
+    totalCount ?? visibleTracks.reduce((sum, facet) => sum + facet.count, 0)
   const [selected, setSelected] = useState<string | null>(null)
 
   useEffect(() => {
@@ -74,7 +85,7 @@ export function WorkTrackFilter({
     applyFilterToDom(selected)
   }, [selected])
 
-  if (tracks.length < 2) return null
+  if (visibleTracks.length < 2) return null
 
   const select = (value: string | null) => {
     setSelected(value)
@@ -93,6 +104,7 @@ export function WorkTrackFilter({
       <button
         type="button"
         onClick={() => select(null)}
+        aria-pressed={selected === null}
         className={clsx(
           "flex items-center gap-2 rounded-md border px-3 py-1.5 text-sm font-medium transition-colors",
           selected === null
@@ -101,11 +113,9 @@ export function WorkTrackFilter({
         )}
       >
         {t.all}
-        <span className="font-mono text-xs">
-          {tracks.reduce((sum, facet) => sum + facet.count, 0)}
-        </span>
+        <span className="font-mono text-xs">{allCount}</span>
       </button>
-      {tracks.map((facet) => (
+      {visibleTracks.map((facet) => (
         <button
           key={facet.value}
           type="button"
@@ -118,7 +128,7 @@ export function WorkTrackFilter({
               : "border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--text-body)] hover:bg-[var(--surface-hover)]"
           )}
         >
-          {labels[facet.value]}
+          {labels[facet.value] ?? facet.value}
           <span className="font-mono text-xs">{facet.count}</span>
         </button>
       ))}

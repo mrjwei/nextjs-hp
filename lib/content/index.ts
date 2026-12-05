@@ -668,10 +668,10 @@ export function getWritingBySlug(slug: string, lang: Lang = "en"): TContentItem 
 
 // Japanese pages show dates as yyyy-mm-dd; English ones as dd/mm/yyyy (en-AU).
 export function formatDate(date: string, lang: Lang = "en") {
-  if (!date.includes("T")) {
-    date = `${date}T00:00:00`
-  }
-  const targetDate = new Date(date)
+  if (!date) return ""
+  const normalized = date.includes("T") ? date : `${date}T00:00:00`
+  const targetDate = new Date(normalized)
+  if (Number.isNaN(targetDate.getTime())) return ""
 
   if (lang === "ja") {
     const pad = (n: number) => String(n).padStart(2, "0")

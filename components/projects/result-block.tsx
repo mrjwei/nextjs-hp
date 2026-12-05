@@ -35,14 +35,13 @@ export function ResultBlock({
   metadata,
   lang = "en",
 }: {
-  metadata: TMetadata
+  metadata?: TMetadata
   lang?: Lang
 }) {
-  const t = copy[lang]
+  const t = copy[lang] ?? copy.en
+  if (!metadata?.result) return null
   const { result, role, client, industry, duration, stack, confidential } =
     metadata
-
-  if (!result) return null
 
   const fields: Array<{ label: string; value: ReactNode }> = []
   if (role) fields.push({ label: t.role, value: role })

@@ -69,6 +69,7 @@ export function SeriesView({
   }
 
   const tags = Array.from(tagCounts.entries())
+    .filter(([, count]) => count > 0)
     .map(([value, count]) => ({
       value,
       label: formatTagLabel(value),

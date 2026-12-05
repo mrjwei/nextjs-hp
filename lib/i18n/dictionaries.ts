@@ -113,7 +113,7 @@ export const dictionaries: Record<Lang, Dictionary> = {
     posts: {
       title: "Posts",
       description:
-        "Technical and design writing — cryptography, AI agents, design systems, and the reasoning behind them.",
+        "AI interaction design, Design in Git, human-in-the-loop systems, and AI evaluation notes.",
       noPosts: "No posts found.",
       noPostsForTags: "No posts found for those tags.",
       viewAllPosts: "View all posts",
@@ -183,7 +183,7 @@ export const dictionaries: Record<Lang, Dictionary> = {
     posts: {
       title: "記事",
       description:
-        "デザイン・技術に関する記事——暗号技術、AIエージェント、デザインシステム、そしてその背後にある考え方について。",
+        "AIインタラクション設計、Design in Git、人の確認を組み込んだシステム、AI評価に関するノート。",
       noPostsForTags: "該当するタグの記事が見つかりませんでした。",
       viewAllPosts: "すべての記事を見る",
       seeEnglishPosts: "英語版の記事を見る",

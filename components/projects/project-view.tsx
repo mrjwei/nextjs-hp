@@ -40,10 +40,11 @@ export function ProjectView({
   project: TProject
   lang?: Lang
 }) {
-  const t = copy[lang]
+  const t = copy[lang] ?? copy.en
   const prefix = localePrefix(lang)
   const projectsHref = `${prefix}/projects`
-  const { lead, items } = project
+  const { lead, items = [] } = project
+  const leadSummary = lead?.metadata?.summary ?? ""
 
   return (
     <div className="w-full max-w-[1120px] mx-auto px-6 md:px-8 py-24">
@@ -66,9 +67,11 @@ export function ProjectView({
       <h1 className="mb-3 text-3xl md:text-4xl font-semibold tracking-tight text-[var(--text-strong)]">
         {project.id}
       </h1>
-      <p className="text-lg text-[var(--text-muted)] mb-8">{lead.metadata.summary}</p>
+      {leadSummary && (
+        <p className="text-lg text-[var(--text-muted)] mb-8">{leadSummary}</p>
+      )}
 
-      <ResultBlock metadata={lead.metadata} lang={lang} />
+      {lead?.metadata && <ResultBlock metadata={lead.metadata} lang={lang} />}
 
       <hr className="my-10 border-[var(--border-subtle)]" />
 

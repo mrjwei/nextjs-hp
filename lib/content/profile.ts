@@ -102,7 +102,7 @@ export const profile: Record<Lang, Profile> = {
     proof: [
       { label: "10 yrs B2B product · 3+ yrs frontend lead" },
       { label: "Booking redesign: 200+ → ~4 inquiries/week" },
-      { label: "Paper-run welfare operator → ~100 staff on digital workflows" },
+      { label: "Paper-run welfare operator → ~80 staff on digital workflows" },
       { label: "LLM systems built for 2 client businesses, with human review gates" },
     ],
     howIWork: [
@@ -147,7 +147,7 @@ export const profile: Record<Lang, Profile> = {
     proof: [
       { label: "B2Bプロダクト10年・フロントエンドリード3年以上" },
       { label: "予約フロー改善：問い合わせ 週200件超→約4件" },
-      { label: "紙運用の福祉事業→約100名規模のデジタル運用へ" },
+      { label: "紙運用の福祉事業→約80名規模のデジタル運用へ" },
       { label: "クライアント2社に生成AIシステムを構築（人の確認を組み込んだ設計）" },
     ],
     howIWork: [

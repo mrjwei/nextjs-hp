@@ -63,6 +63,7 @@ export function PostsIndexView({ lang }: { lang: Lang }) {
     }
   }
   const tags = Array.from(tagCounts.entries())
+    .filter(([, count]) => count > 0)
     .map(([value, count]) => ({
       value,
       label: formatTagLabel(value),
@@ -199,7 +200,7 @@ export function ProjectsIndexView({ lang }: { lang: Lang }) {
         )
       ) : (
         <>
-          <WorkTrackFilter tracks={tracks} lang={lang} />
+          <WorkTrackFilter tracks={tracks} totalCount={projects.length} lang={lang} />
           <div className="grid grid-cols-12 gap-y-8 md:gap-8">
             {projects.map((project) => (
               <ProjectCard key={project.id} project={project} lang={lang} />
