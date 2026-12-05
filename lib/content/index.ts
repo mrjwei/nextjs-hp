@@ -14,8 +14,6 @@ import { trackOrder } from "@/lib/content/profile"
 
 export type Lang = ContentLang
 
-export type ProjectTier = "flagship" | "lab"
-
 export type WorkTrack =
   | "transformation"
   | "ai-engineering"
@@ -23,6 +21,8 @@ export type WorkTrack =
   | "design-systems"
   | "security"
   | "research"
+
+export type ProjectTier = "flagship" | "lab"
 
 export type TMetadata = {
   title: string
@@ -43,6 +43,10 @@ export type TMetadata = {
   // Positioning-as-data content knobs (see docs/publish.md, "Project frontmatter").
   // Marks the post that represents its project on cards (see groupProjects).
   lead?: boolean
+  tier?: ProjectTier
+  heroImage?: string
+  heroAlt?: string
+  metricPills?: string[]
   track?: WorkTrack
   draft?: boolean
   // Stand-in for a post that's announced but not written yet (e.g. a later part
@@ -56,14 +60,10 @@ export type TMetadata = {
   // project: listed on /projects and badged on every card.
   project?: string
   // Case-study fields (all optional).
-  tier?: ProjectTier
-  heroImage?: string
-  heroAlt?: string
   result?: string
   role?: string
   timeline?: string
   context?: string
-  metricPills?: string[]
   aiDisclosure?: string
   liveDemoUrl?: string
   deepDiveSlugs?: string[]
@@ -158,6 +158,10 @@ const baseFrontmatterSchema = z.object({
   partOfTitle: z.string().min(1).optional(),
   partNumber: z.number().int().positive().optional(),
   lead: z.boolean().optional(),
+  tier: projectTierSchema.optional(),
+  heroImage: z.string().min(1).optional(),
+  heroAlt: z.string().min(1).optional(),
+  metricPills: z.array(z.string().min(1)).max(3).optional(),
   track: workTrackSchema.optional(),
   draft: z.boolean().optional(),
   placeholder: z.boolean().optional(),
@@ -165,14 +169,10 @@ const baseFrontmatterSchema = z.object({
     .string()
     .regex(/^\S{1,12}$/, "project must be one word of at most 12 characters")
     .optional(),
-  tier: projectTierSchema.optional(),
-  heroImage: z.string().min(1).optional(),
-  heroAlt: z.string().min(1).optional(),
   result: z.string().min(1).optional(),
   role: z.string().min(1).optional(),
   timeline: z.string().min(1).optional(),
   context: z.string().min(1).optional(),
-  metricPills: z.array(z.string().min(1)).max(3).optional(),
   aiDisclosure: z.string().min(1).optional(),
   liveDemoUrl: liveDemoUrlSchema.optional(),
   deepDiveSlugs: z.array(z.string().min(1)).optional(),
@@ -470,23 +470,35 @@ function byNewest(a: TContentMeta, b: TContentMeta) {
 
 export { getPostHref, getProjectSlug, getProjectHref, getProjectPostHref }
 
+const RETIRED_PROJECT_IDS = new Set(["Interlixir", "Strobe"])
+const FLAGSHIP_PROJECT_IDS = new Set([
+  "ManualProof",
+  "FuelDelivery",
+  "UIUX",
+  "WAmazing",
+  "LingoBun",
+  "DEN",
+])
+
 export type TProject = {
   id: string
   slug: string
+  tier: ProjectTier
   // The post that represents the project on cards: the one marked `lead`
   // (typically its overview), else the most recent that isn't a placeholder.
   lead: TContentMeta
   // Every post sharing the project ID: the lead first, then newest first.
   items: TContentMeta[]
   track?: WorkTrack
-  tier?: ProjectTier
 }
 
 // Groups project posts by their `project` ID, one entry per project, newest
 // first by each project's most recent post (same order as /posts).
 export function groupProjects(items: TContentMeta[]): TProject[] {
   const byId = new Map<string, TContentMeta[]>()
-  for (const item of items.filter((i) => isProject(i.metadata)).sort(byNewest)) {
+  for (const item of items
+    .filter((i) => isProject(i.metadata) && !RETIRED_PROJECT_IDS.has(i.metadata.project!))
+    .sort(byNewest)) {
     const id = item.metadata.project!
     if (!byId.has(id)) byId.set(id, [])
     byId.get(id)!.push(item)
@@ -496,13 +508,16 @@ export function groupProjects(items: TContentMeta[]): TProject[] {
       posts.find((p) => p.metadata.lead) ??
       posts.find((p) => !p.metadata.placeholder) ??
       posts[0]
+    const explicitTier = posts.find((p) => p.metadata.tier)?.metadata.tier
+    const tier: ProjectTier =
+      explicitTier ?? (FLAGSHIP_PROJECT_IDS.has(id) ? "flagship" : "lab")
     return {
       id,
       slug: getProjectSlug(id),
+      tier,
       lead,
       items: [lead, ...posts.filter((p) => p !== lead)],
       track: posts.find((p) => p.metadata.track)?.metadata.track,
-      tier: lead.metadata.tier ?? posts.find((p) => p.metadata.tier)?.metadata.tier,
     }
   })
 }

@@ -1,7 +1,7 @@
 "use client"
 
-import clsx from "clsx"
 import Image from "next/image"
+import clsx from "clsx"
 import { Files } from "lucide-react"
 import { TrackedLink } from "@/components/layout/tracked-link"
 import { ProjectBadge } from "@/components/projects/project-badge"
@@ -20,6 +20,11 @@ export function WorkCard({
   lang = "en",
   href: hrefOverride,
   articleCount,
+  variant = "default",
+  thumbnail,
+  thumbnailAlt,
+  metricPills,
+  scopeBadge,
   className,
   wrapperProps,
 }: {
@@ -29,6 +34,11 @@ export function WorkCard({
   // the project page and shows how many posts it covers.
   href?: string
   articleCount?: number
+  variant?: "default" | "flagship" | "lab"
+  thumbnail?: string
+  thumbnailAlt?: string
+  metricPills?: string[]
+  scopeBadge?: string
   className?: string
   wrapperProps?: React.HTMLAttributes<HTMLDivElement> & {
     [key: `data-${string}`]: string | undefined
@@ -43,9 +53,9 @@ export function WorkCard({
     publishedAt,
     stack,
     project,
-    heroImage,
-    heroAlt,
-    metricPills,
+    heroImage: metadataHeroImage,
+    heroAlt: metadataHeroAlt,
+    metricPills: metadataMetricPills,
   } = work.metadata ?? {}
   // getPostHref is getWritingHref's pure core: lib/content reads the fs, so
   // this client component can't import that one.
@@ -55,7 +65,14 @@ export function WorkCard({
   const year = Number.isNaN(parsedYear) ? "" : String(parsedYear)
   const eyebrow = [context ?? industry, year].filter(Boolean).join(" · ")
   const resultLine = result || summary
-  const pills = (metricPills ?? []).slice(0, 3)
+  const isFlagship = variant === "flagship"
+  const isLab = variant === "lab"
+  const imageSrc = thumbnail ?? metadataHeroImage
+  const imageAlt = thumbnailAlt ?? metadataHeroAlt ?? title
+  const pillsToShow =
+    variant !== "lab"
+      ? (metricPills?.length ? metricPills : metadataMetricPills ?? []).slice(0, 3)
+      : []
 
   return (
     <div
@@ -79,56 +96,95 @@ export function WorkCard({
         eventName="work_card_click"
         eventParams={{ slug: work.slug, title }}
       >
-        {heroImage && (
-          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-t-[7px] border-b border-[var(--border-subtle)] bg-[var(--surface-sunken)]">
-            <Image
-              src={heroImage}
-              alt={heroAlt || title}
-              fill
-              sizes="(max-width: 768px) 100vw, (max-width: 1120px) 50vw, 520px"
-              className="object-cover transition-transform duration-300 ease-[var(--ease-out)] group-hover:scale-[1.02]"
-            />
-          </div>
-        )}
-        <div className="flex flex-1 flex-col justify-between p-6">
-          <div className={clsx({ "pr-20": project && !heroImage })}>
-            <span className="eyebrow">{eyebrow}</span>
-            <h3 className="mt-2 mb-2 text-lg font-semibold leading-normal text-[var(--text-strong)] transition-colors group-hover:text-[var(--accent-text)]">
-              {title}
-            </h3>
-            <p className="mb-4 text-base leading-6 text-[var(--text-strong)]">
-              {resultLine}
-            </p>
-            {pills.length > 0 && (
-              <div className="mb-4 flex flex-wrap items-center gap-1.5">
-                {pills.map((pill) => (
-                  <span
-                    key={pill}
-                    className="rounded-full border border-[var(--accent-border)] bg-[var(--accent-subtle)] px-2.5 py-0.5 text-xs font-medium text-[var(--accent-text)]"
-                  >
-                    {pill}
-                  </span>
-                ))}
+        {(isFlagship || (variant === "default" && imageSrc)) && (
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-t-lg border-b border-[var(--border-subtle)] bg-[var(--surface-sunken)]">
+            {imageSrc ? (
+              <Image
+                src={imageSrc}
+                alt={imageAlt}
+                fill
+                sizes="(min-width: 768px) 50vw, 100vw"
+                className="object-cover object-top transition-transform duration-300 ease-[var(--ease-out)] group-hover:scale-[1.02]"
+              />
+            ) : (
+              <div className="flex h-full w-full items-end p-6">
+                <span className="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
+                  {project ?? title}
+                </span>
               </div>
             )}
           </div>
-          {stack?.length || showArticleCount ? (
-            <div className="flex items-end justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-2">
-                {stack?.slice(0, 4).map((item) => (
-                  <span
-                    key={item}
-                    className="rounded-full border border-[var(--border-subtle)] px-2 py-0.5 text-xs font-medium text-[var(--text-muted)]"
-                  >
-                    {item}
-                  </span>
-                ))}
-              </div>
-              {showArticleCount && (
-                <Badge tone="accent" className="ml-auto shrink-0 whitespace-nowrap">
-                  <Files aria-hidden className="size-3.5" />
-                  {articleCountLabel[lang](articleCount)}
+        )}
+        <div
+          className={clsx(
+            "flex flex-1 flex-col justify-between",
+            isLab ? "p-5" : "p-6"
+          )}
+        >
+          <div
+            className={clsx({
+              "pr-20": project && !isFlagship && !(variant === "default" && imageSrc),
+            })}
+          >
+            <div className="flex flex-wrap items-center gap-2">
+              {eyebrow && <span className="eyebrow">{eyebrow}</span>}
+              {isLab && scopeBadge && (
+                <Badge tone="neutral" className="px-2 py-0.5 text-[11px]">
+                  {scopeBadge}
                 </Badge>
+              )}
+            </div>
+            <h3
+              className={clsx(
+                "mt-2 mb-2 font-semibold leading-normal text-[var(--text-strong)] transition-colors group-hover:text-[var(--accent-text)]",
+                isFlagship ? "text-xl" : "text-lg"
+              )}
+            >
+              {title}
+            </h3>
+            <p
+              className={clsx(
+                "text-[var(--text-strong)]",
+                isLab ? "mb-3 text-sm leading-6 line-clamp-3" : "mb-4 text-base leading-6"
+              )}
+            >
+              {resultLine}
+            </p>
+          </div>
+
+          {pillsToShow.length > 0 || stack?.length || showArticleCount ? (
+            <div className="flex flex-col gap-3 pt-1">
+              {pillsToShow.length > 0 && (
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {pillsToShow.map((pill) => (
+                    <span
+                      key={pill}
+                      className="rounded-full border border-[var(--accent-border)] bg-[var(--accent-subtle)] px-2.5 py-0.5 text-xs font-medium text-[var(--accent-text)]"
+                    >
+                      {pill}
+                    </span>
+                  ))}
+                </div>
+              )}
+              {(stack?.length || showArticleCount) && (
+                <div className="flex items-end justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-2">
+                    {stack?.slice(0, isLab ? 3 : 4).map((item) => (
+                      <span
+                        key={item}
+                        className="rounded-full border border-[var(--border-subtle)] px-2 py-0.5 text-xs font-medium text-[var(--text-muted)]"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                  {showArticleCount && (
+                    <Badge tone="accent" className="ml-auto shrink-0 whitespace-nowrap">
+                      <Files aria-hidden className="size-3.5" />
+                      {articleCountLabel[lang](articleCount)}
+                    </Badge>
+                  )}
+                </div>
               )}
             </div>
           ) : null}

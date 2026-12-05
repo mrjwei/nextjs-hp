@@ -211,6 +211,9 @@ test.describe("Filter pills and counts", () => {
       await allButton.click()
       const restoredCards = await page.locator("[data-work-track]:not(.hidden)").count()
       expect(restoredCards).toBe(cardsCount)
+
+      await expect(page.locator('[data-project-tier="flagship"]')).toBeVisible()
+      await expect(page.locator('[data-project-tier="lab"]')).toBeVisible()
     })
   }
 

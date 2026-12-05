@@ -58,6 +58,10 @@ type Dictionary = {
     /** `<title>` of a project page. */
     pageTitle: (id: string) => string
     backTo: (id: string) => string
+    tier1Title: string
+    tier1Description: string
+    tier2Title: string
+    tier2Description: string
   }
   post: {
     published: string
@@ -131,6 +135,12 @@ export const dictionaries: Record<Lang, Dictionary> = {
         "Product design, engineering and AI work for real businesses. Each one is written up in full under Posts.",
       pageTitle: (id) => `${id} — Projects`,
       backTo: (id) => `Back to ${id}`,
+      tier1Title: "Selected Work",
+      tier1Description:
+        "Flagship product design, engineering, and AI systems shipped for real operations.",
+      tier2Title: "Research, Systems & Labs",
+      tier2Description:
+        "Technical research, developer tools, security pipelines, and UX prototypes.",
     },
     post: {
       published: "Published:",
@@ -202,6 +212,12 @@ export const dictionaries: Record<Lang, Dictionary> = {
       seeEnglishProjects: "英語版のプロジェクトを見る",
       pageTitle: (id) => `${id} — プロジェクト`,
       backTo: (id) => `${id}に戻る`,
+      tier1Title: "選出したプロジェクト",
+      tier1Description:
+        "実際の業務やプロダクト向けに設計・実装した、代表的なデザインおよびAIシステム。",
+      tier2Title: "リサーチ・システム・ラボ",
+      tier2Description:
+        "技術リサーチ、開発者向けツール、セキュリティパイプライン、UXプロトタイプ。",
     },
     post: {
       published: "公開日:",
