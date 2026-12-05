@@ -102,6 +102,25 @@ function createHeading(level) {
   return Heading
 }
 
+function CollapsibleBlock({
+  title,
+  children,
+}: {
+  title?: string
+  children?: React.ReactNode
+}) {
+  return (
+    <details className="mt-8 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-sunken)]">
+      <summary className="cursor-pointer select-none px-6 py-4 text-base font-semibold text-[var(--text-strong)] marker:content-none">
+        {title}
+      </summary>
+      <div className="border-t border-[var(--border-subtle)] px-6 py-5 text-[var(--text-body)]">
+        {children}
+      </div>
+    </details>
+  )
+}
+
 let components = {
   h1: createHeading(1),
   h2: createHeading(2),
@@ -115,6 +134,10 @@ let components = {
   Table,
   CaseStudyHeader,
   DecisionBlock,
+  // Posts use <CollapsibleDeepDive title="..."> for collapsible deep-dive
+  // sections; the identically named linked-notes component in
+  // components/projects is only wired up programmatically, not via MDX.
+  CollapsibleDeepDive: CollapsibleBlock,
 }
 
 export function CustomMDX(props) {
