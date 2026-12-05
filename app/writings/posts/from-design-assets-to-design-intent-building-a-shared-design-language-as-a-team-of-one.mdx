@@ -1,11 +1,22 @@
 ---
 title: "From design assets to design intent: building a shared design language as a team of one"
 publishedAt: "2026-11-14"
+updatedAt: "2026-12-05"
 summary: "A case study from nearly four years as the first and only designer at a small energy-tech company: how the team's shared design language moved from Figma screens and a design system to written design intent that people and an AI agent could both read."
 tags: ["design", "casestudy", "process", "ai"]
 project: "FuelDelivery"
 track: "design-systems"
+tier: "flagship"
 lead: true
+heroImage: "/images/projects/fueldelivery/hero.webp"
+heroAlt: "Anonymised FuelDelivery workspace showing the dark-cockpit tank sensor list, docked customer and alert side-peek panel, and underlying DTCG and shadcn/ui v2 design infrastructure"
+role: "Sole Product Designer (UX/UI, Design System & Ops)"
+timeline: "Late 2022 – Sep 2026 (~4 years)"
+context: "Pre-IPO energy-tech (<50 staff) · B2B fuel-delivery & tank-sensor SaaS"
+metricPills: ["0 → v2 shadcn/ui system", "14 weekly AI-ops cycles", "3-part case study"]
+aiDisclosure: "Claude Code + Figma MCP + local Whisper drove the second-half design-ops pipeline, with a mandatory human review gate before every build."
+deepDiveSlugs: ["making-the-why-a-by-product-an-ai-assisted-design-ops-pipeline", "silence-means-healthy"]
+confidential: true
 ---
 
 - [The first half: a language made of assets](#the-first-half-a-language-made-of-assets)
@@ -63,6 +74,17 @@ The turning point was changing how I approached design, not what I designed. I s
   <figcaption>The same design system, built in a different order.</figcaption>
 </figure>
 
+<DecisionBlock
+  title="Patch live screens instead of pitching a full revamp"
+  situation="Engineering declined an upfront MUI-based full redesign because of regression risk, thin user evidence, and limited build capacity."
+  optionsRejected={[
+    "Continuing to polish a greenfield design system before validating screens",
+    "Waiting for a dedicated redesign sprint that engineering capacity could not support"
+  ]}
+  rationale="Small, date-stamped patches on top of screenshots of live screens kept every change cheap to build and easy to revert, while letting the design system grow only around components real screens needed."
+  consequence="Core improvements—customer side-peek with bulk actions, colour-coded delivery patterns, and the sensor alert list—actually reached users instead of sitting in Figma."
+/>
+
 #### In practice: the customer panel
 
 Here's how those rules played out on the customer screen. Customer details open in a side panel on the right, and my task was to redesign and enrich the scheduling part of it: the next delivery date, fixed delivery dates and the delivery pattern. Following the first rule, I started from a screenshot of the live screen and changed only that block.
@@ -85,6 +107,19 @@ With more information in it, the panel started to feel cramped, so I proposed a 
 </figure>
 
 From a UX point of view, the modal was the better design. The team chose the panel anyway: time was tight, and the panel already existed, so building on it needed the fewest changes. That's the kind of trade-off the rules were for: a slightly weaker design that fit the time we had, chosen deliberately and for reasons everyone could see, over a better one that might not ship at all.
+
+<DecisionBlock
+  title="Ship scheduling inside the existing side-peek over a cleaner modal"
+  situation="Enriching customer scheduling with editable dates and seasonal delivery patterns made the existing right-hand side panel feel cramped."
+  optionsRejected={[
+    "Option B: A wider two-column modal dialog (stronger reading ergonomics, but a new pattern requiring extra frontend work)"
+  ]}
+  rationale="Reusing the existing side-peek component and its business logic minimised engineering scope under tight delivery deadlines."
+  consequence="The scheduling upgrade shipped on time; the same side-peek pattern later carried aggregated two-tier sensor alerts without shifting surrounding content."
+  caption="Era 1 vs. Era 2: anonymised comparison of the customer scheduling side-peek and dark-cockpit sensor alert side-peek."
+>
+  <img src="/images/projects/fueldelivery/fueldelivery-era1-vs-era2-sidepeek.svg" alt="Side-by-side anonymised comparison of Era 1 (read-only customer scheduling fields and noisy three-state sensor badges including Healthy) versus Era 2 (editable seasonal delivery pattern in the existing side-peek and dark-cockpit two-tier sensor alerts)" style={{ width: "100%", height: "auto" }} />
+</DecisionBlock>
 
 The shipped version reused the existing side-panel component and its business logic, with the new scheduling UI added to it.
 
@@ -120,6 +155,20 @@ So I shifted my effort from making design assets to building design workflows. T
 1. **A design-ops pipeline.** It turns a recorded weekly meeting into a reviewed plan, builds the approved tasks in Figma through Claude Code, and leaves a dated decision log behind as a by-product. A human review gate sits in the middle, and nothing gets built while open questions remain. I wrote it up in full in [Making the Why a By-Product](/projects/fueldelivery/making-the-why-a-by-product-an-ai-assisted-design-ops-pipeline).
 2. **Design system v2 on shadcn/ui.** I ported the Figma designs onto shadcn/ui and built the second version of the design system on top of it. shadcn/ui gives a team the component source code itself rather than a package to override, so it's easier to extend and maintain. The same openness makes it easy for an AI agent to read and change; [shadcn/ui's own documentation](https://ui.shadcn.com/docs) lists being AI-ready among its principles.
 3. **A documentation site** in the spirit of the public [SmartHR Design System](https://smarthr.design/), pulling its tokens from Figma, so that people and AI could look up the same rules in one place. I demoed it to the team, but it ran only locally and never reached production before my engagement ended.
+
+<DecisionBlock
+  title="Codify design intent in DTCG tokens and Git rather than Figma frames alone"
+  situation="AI generation made polished screens cheap, which pulled reviews into surface details while the underlying reasoning for tokens and components stayed undocumented."
+  optionsRejected={[
+    "Treating Figma frames as the sole source of truth and writing manual post-hoc documentation",
+    "Letting AI agents edit Figma or generate screens without an enforced review gate"
+  ]}
+  rationale="Writing W3C DTCG tokens, automation rules (CLAUDE.md), and dated decision records in markdown gave both teammates and coding agents one auditable source of truth."
+  consequence="Ran 14 weekly AI-ops plans with an enforced human review gate, ported the library to shadcn/ui v2 in code, and left a durable decision trail for the next designer or agent."
+  caption="DTCG token and Design-in-Git architecture connecting written intent, the governed AI design-ops loop, and synchronised Figma/code surfaces."
+>
+  <img src="/images/projects/fueldelivery/fueldelivery-dtcg-design-in-git.svg" alt="Architecture diagram showing design-context.md with W3C DTCG tokens, CLAUDE.md rules, and decision records feeding the AI design-ops loop with an enforced human review gate, outputting synchronised Figma screens, shadcn/ui v2 code, and token/accessibility documentation" style={{ width: "100%", height: "auto" }} />
+</DecisionBlock>
 
 ### Intent as the shared language
 
