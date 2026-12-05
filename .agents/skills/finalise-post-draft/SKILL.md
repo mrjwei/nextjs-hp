@@ -47,7 +47,7 @@ Handle drafts one at a time. Finish one completely, status change included, befo
 Read the whole note, frontmatter included. Then read the `note` property:
 
 - **Writing instructions** (e.g. "tighten the draft, focus on the most important concepts", "use a more engaging title if you can") are extra instructions for this run. They take priority over the defaults in this skill, because they're Jesse's call on this specific post. "Publish it as it is" means proofreading and fact-checking only, with no restructuring.
-- **Context** (e.g. `series: Transformers`, `project: Strobe`, a bare number such as `3`, which is usually a part number in a series) tells you what the post belongs to. Use it: read the other posts in the series so terminology and back-references stay consistent.
+- **Context** (e.g. `series: Transformers`, `project: ManualProof`, a bare number such as `3`, which is usually a part number in a series) tells you what the post belongs to. Use it: read the other posts in the series so terminology and back-references stay consistent.
 - **Publishing instructions** (e.g. "add placeholder pages for referenced pages that do not exist yet", anything about the site, scheduling or translation) belong to `publish-pipeline`. Don't act on them.
 - **Leave `note` exactly as it is.** `publish-pipeline` reads it too.
 

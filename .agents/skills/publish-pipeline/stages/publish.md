@@ -9,19 +9,20 @@ Turn one Ready vault note into a post on the site, with placeholders for the pos
 - Make the working copy: `bash $P/sync.sh copy <note>`. From here on, read and edit the copy, never the note.
 - Read the copy in full: frontmatter, body and every image reference (`![[image.png]]` or `![alt](path)`).
 - It must be finished. Placeholder text ("TODO", "add example here"), sections that are only a heading, or a bullet skeleton where prose should be → blocked: report what's unfinished. Publishing doesn't write missing content.
-- **Translation note** (`translationOf` set): also run `fm.sh` on the original note and on the original's published post at its `sitePath`. Every site frontmatter field except `title` and `summary` comes from that post, unchanged.
+- **Translation note** (`translationOf` set): also run `fm.sh` on the original note and on the original's published post at its `sitePath`. Every site frontmatter field except `title`, `summary` and the localised case-study fields (SKILL.md, "Case-study posts") comes from that post, unchanged.
+- **Retired** (the note's `sitePath` slug, or the slug this note would get, is in `app/data/retired.json`): blocked. Report it; the author sets the note to Retired, or brings the post back on purpose (SKILL.md, "Retired posts and projects").
 
 ## 2. Language and path
 
 - Language: `lang`, else detect it from the body. `en` → `app/writings/posts/`, `ja` → `app/writings/posts-ja/`.
 - **Series or project** (exactly one; see SKILL.md). A translation takes its original post's. Otherwise, first match wins:
-  1. `note` says which (e.g. `series: ai-agent`, `project: Strobe`, "put it in the Strobe project"). It overrides the `series` and `project` properties.
+  1. `note` says which (e.g. `series: ai-agent`, `project: ManualProof`, "put it in the LingoBun project"). It overrides the `series` and `project` properties.
   2. The note sets only one of them: `project`, or a `series` (a topic folder).
   3. The agent's judgment from the post. A write-up of something the author built (its overview, architecture, build decisions, lessons, results) is a project post. A post that teaches a topic and stands on its own for a reader who doesn't care about the project is a series post, even when a project is its running example. Unsure in a manual run → ask.
 
-  Then pick the place. List the folders and the project IDs in use first: `ls app/writings/posts app/writings/posts-ja` and `command grep -rh '^project:' app/writings | sort | uniq -c`.
+  Then pick the place. List the folders and the project IDs in use first: `ls app/writings/posts app/writings/posts-ja` and `command grep -rh '^project:' app/writings | sort | uniq -c`. A retired project ID (`projects` in `app/data/retired.json`, e.g. `Strobe`, `Interlixir`) is never used, even when the note sets it: the post becomes a standalone post (no `project`, at the root) or joins a live project, and the note's `project` goes under "Check".
   - Series: an existing folder whose posts have no `project` and that matches the post's topic, else a new folder. Folders are topic series a reader would browse, not broad categories. See `docs/publish.md`.
-  - Project: an existing project's ID, else a new project: a new ID (one word, ≤12 chars). The post goes at the root of the locale tree, never in a folder (a project is not a series). Report a new series or project.
+  - Project: an existing project's ID, else a new project: a new ID (one word, ≤12 chars). The post goes at the root of the locale tree, never in a folder (a project is not a series). Report a new series or project. A new project's lead post sets `tier` (`flagship` for Selected Work, `lab` for Research, Systems & Labs) from `note`; without it, the project lands in `lab` unless its ID is in `FLAGSHIP_PROJECT_IDS` (`lib/content/index.ts`). Report the tier, and whether the project still needs a card thumbnail (`heroImage`) or a lab scope badge (`lib/content/project-display.ts`, code only, outside this pipeline).
 - Path, first match wins:
   1. `sitePath` (a translation note always has it: the mirror of the original's path; a note with a placeholder has it too). It must be `app/writings/posts/` (en) or `app/writings/posts-ja/` (ja), then at most one folder, then `<slug>.mdx`. If `series` is also set, the folder must equal it, and the path must fit the choice above (the root for a project post, a series folder for a series post). Otherwise → blocked; don't guess which one is meant.
   2. The folder chosen above, plus the slug below.
@@ -77,7 +78,9 @@ Skip whatever the note already satisfies. Check the house format with `head -n 4
   </figure>
   ```
 - Remove an H1 that only repeats the title. With several H2 sections, add a table of contents after the frontmatter in the format of existing posts (`- [Heading](#heading)`), with anchors from the headings as written.
-- Links to other posts: see step 4. Other wikilinks (images aside) → plain text. Callouts → a blockquote or a bold lead-in. Escape bare `<` and `{` outside code. Leave other standard Markdown as it is.
+- **Case-study components** (SKILL.md, "Case-study posts"): a JSX block in the note whose tag is registered in `components/posts/mdx.tsx` (`<DecisionBlock …>`, `<CaseStudyHeader …>`, …) is copied into the post verbatim: no escaping inside it, no wrapping, no rewriting of its props. Images inside one follow the same rules as any other (the working copy keeps the JSX, with each `src` pointing at the published file). In a JA post, add `lang="ja"` to a `<DecisionBlock>` that doesn't have it (its labels default to English). An unregistered tag, or JSX that won't parse → fix it in the working copy, else blocked. Never turn prose into a component on your own; only the note decides.
+- **Hero image**: a `heroImage` from `note` that names a vault file is copied to `public/images/projects/<project-slug>/` (keeping its file name), shrunk with the others below, and `heroImage` becomes its path from `/images/…`. `heroAlt` is required with it: from `note`, else write one.
+- Links to other posts: see step 4. Other wikilinks (images aside) → plain text. Callouts → a blockquote or a bold lead-in. Escape bare `<` and `{` outside code and outside case-study components. Leave other standard Markdown as it is.
 
 ## 4. Links and placeholders
 
@@ -85,6 +88,7 @@ Every link to another post must resolve in this post's locale. A wikilink is a l
 
 For each target, in this post's locale:
 
+- Its note has `status: Retired`, or its slug is in `app/data/retired.json` → plain text, never a placeholder; list it under "Check".
 - Its post exists (a real post or a placeholder; its `sitePath`, else look in the target folder) → link to it, without `#heading` if it's a placeholder.
 - Only the other locale's version exists, and the target is single-language (`requireTranslate: false`, or a real post whose note doesn't have `requireTranslate: true`) → link to that version, marked the way neighbouring posts mark it (e.g. `(英語)`).
 - Otherwise → create the missing placeholder(s): both locales for a target with no post at all, else this locale only. A single-language target gets one, in its note's language.
@@ -122,7 +126,7 @@ tags: ["…"]
 - `publishedAt`: the note's `publishedAt`, else its `scheduledAt`, else today (`TZ=Australia/Brisbane date +%F`) only when `scheduledAt` is missing (a restage keeps the staged post's date then). A note blocked past its scheduled day still takes `scheduledAt`. A translation: the original post's, even if its note says otherwise (see "One date per post" in SKILL.md).
 - `tags`: a non-empty array (the build fails otherwise). Reuse keys from `app/data/tags.json`; add a new tag only when none fits. Register a new tag there with colour `hsl(hue, 80%, 40%)` as hex, where hue = (sum of the tag's char codes) mod 360, keeping the file's existing entries and 2-space indentation.
 - `project`: the ID chosen in step 2, for a project post only. A series post never has one, even when the note sets `project`. A post in a folder (or in a project's multi-part sequence) also takes `slug`, and `seriesOrder`/`partOf`/`partOfTitle`/`partNumber` when its siblings use them (follow the siblings' numbering, e.g. "Part 3" → 3).
-- Other fields (`lead`, `track`, case-study fields) come from `note` or a replaced placeholder. A translation takes every field except `title` and `summary` from the original post. See `docs/publish.md` and `docs/templates/case-study.mdx`. Never add `result`. The vault's pipeline properties (`status`, `scheduledAt`, `requireTranslate`, …) never go into the post.
+- Other fields (`lead`, `track`, `tier`, case-study fields) come from `note` or a replaced placeholder. A translation takes every field except `title`, `summary` and the localised case-study fields (`heroAlt`, `metricPills`, `role`, `timeline`, `context`, `aiDisclosure`, `client`, `industry`, `duration`) from the original post; those come from the translation note's `note` (the translate stage writes them), and if one is missing there, translate the original's value yourself and list it under "Check". See `docs/publish.md` and `docs/templates/case-study.mdx`. Never add `result`. `metricPills` has at most 3 items (the build fails otherwise). The vault's pipeline properties (`status`, `scheduledAt`, `requireTranslate`, …) never go into the post.
 
 ## 7. Build, open a PR, merge
 
@@ -133,7 +137,9 @@ tags: ["…"]
    - `placeholder <path>`: create it (its counterpart in the other locale is the model);
    - `relink <file> <url> <new url>`: change the link, and drop a language mark like `(英語)` if the link is now same-locale;
    - `broken <file> <url>`: a typo → fix it; else a missing post → placeholders per step 4.
-3. `npm run build > /tmp/publish-pipeline-build.log 2>&1; echo $?` (it regenerates the content index first). Non-zero → read only the errors: `command grep -n -i -m 20 -B2 -A8 'error' /tmp/publish-pipeline-build.log`. Fix failures the post causes (a fix to wording or images goes into the working copy too); one that isn't the post's → blocked: don't open a PR.
+   - `retired <file> <url>`: the target was retired → turn the link into plain text (in the working copy too when the file is this note's post), never a placeholder.
+3. `npm run build > /tmp/publish-pipeline-build.log 2>&1; echo $?` (it regenerates the content index first). Non-zero → read only the errors: `command grep -n -i -m 20 -B2 -A8 'error' /tmp/publish-pipeline-build.log`. Fix failures the post causes (a fix to wording or images goes into the working copy too); one that isn't the post's → blocked: don't open a PR. Also read `command grep -A20 '^check-parity' /tmp/publish-pipeline-build.log` and fix any "identical in EN and JA" line for this post.
+   For a project post (it has `project`), then run the route smoke tests against that build: `npm run test:smoke > /tmp/publish-pipeline-smoke.log 2>&1; echo $?`. Non-zero → `command grep -n -m 20 -B2 -A10 -E '✘|Error|failed' /tmp/publish-pipeline-smoke.log`; fix what the post causes, else blocked.
 4. Check the post (and a translation's pairing) is indexed: `node -e 'for (const p of require("./app/data/content-index.json").writings) if (p.slug === process.argv[1]) console.log(p.metadata.lang, p.filePath)' <slug>` lists one line per locale version.
 5. Restore `public/search-index.json` (Vercel regenerates it), commit with a message like the earlier `post:` commits (a restage: `restage: <title> (<lang>)`), then ship the branch:
    1. `git push -q --force-with-lease -u origin <branch>` (the force only replaces this pipeline branch from a failed run, never main).

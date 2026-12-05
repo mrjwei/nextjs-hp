@@ -14,6 +14,8 @@
 # A Ready note is staged (its post is on main) whatever its date; it goes live on the site on its date by itself,
 # and `live` then records that in the vault (after-publish).
 # A missing scheduledAt prints as "~" and sorts last within its action.
+# `status: Retired` marks a note whose post was taken off the site for good (docs/publish.md, "Retiring a post"): idle.
+# A Ready, Updated or Stage note whose post slug is retired (app/data/retired.json) is `invalid`, so it's never republished.
 #
 # Usage: queue.sh [--all] [vault]
 set -u
@@ -22,10 +24,14 @@ if [ "${1:-}" = "--all" ]; then ALL=1; shift; fi
 VAULT="${1:-$HOME/projects/Notes}"
 TODAY="$(TZ=Australia/Brisbane date +%F)"   # the site's day (scripts/site-date.mjs), wherever the Mac is
 SYNC="$(cd "$(dirname "$0")" && pwd)/sync.sh"
+REPO="$(cd "$(dirname "$0")/../../.." && pwd)"
+RETIRED="$(node -e 'try { console.log(require(process.argv[1]).posts.join("|")) } catch { console.log("") }' "$REPO/app/data/retired.json" 2>/dev/null)"
 
 # `command grep` bypasses the shell's grep wrapper, which honours the vault's .gitignore (`*`) and finds nothing.
 command grep -rl --null --include='*.md' --exclude-dir=.trash --exclude-dir=.obsidian --exclude-dir=Templates -E '^status:' "$VAULT" 2>/dev/null \
-| xargs -0 awk -v today="$TODAY" -v all="$ALL" -v vault="${VAULT%/}/" -v sync="$SYNC" '
+| xargs -0 awk -v today="$TODAY" -v all="$ALL" -v vault="${VAULT%/}/" -v sync="$SYNC" -v retiredlist="$RETIRED" '
+  BEGIN { n = split(retiredlist, rl, "|"); for (i = 1; i <= n; i++) if (rl[i] != "") retired[rl[i]] = 1 }
+  function slugof(p) { sub(/^.*\//, "", p); sub(/\.mdx$/, "", p); return p }
   function unq(s) { gsub(/^[ \t"\047]+|[ \t"\047]+$/, "", s); return s }
   function isdate(s) { return s ~ /^[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]$/ }
   function q(s) { gsub(/\047/, "\047\\\047\047", s); return "\047" s "\047" }
@@ -49,7 +55,10 @@ command grep -rl --null --include='*.md' --exclude-dir=.trash --exclude-dir=.obs
     if (sched != "" && !isdate(sched)) { emit("invalid", "scheduledAt is not YYYY-MM-DD: " sched); return }
     if (pub != "" && !isdate(pub)) { emit("invalid", "publishedAt is not YYYY-MM-DD: " pub); return }
     if (upd != "" && !isdate(upd)) { emit("invalid", "updatedAt is not YYYY-MM-DD: " upd); return }
-    if (st == "Drafting") { emit("idle", note); return }
+    if (st == "Drafting" || st == "Retired") { emit("idle", note); return }
+    if ((st == "Ready" || st == "Updated" || st == "Stage") && site != "" && (slugof(site) in retired)) {
+      emit("invalid", "its post " slugof(site) " was retired (app/data/retired.json): set status to Retired; to bring it back on purpose, remove it from retired.json and its redirects first"); return
+    }
     if (st == "Stage") { emit("finalise", note); return }
     if (st == "Review") { emit("review", note); return }
     day = (pub != "" ? pub : sched)

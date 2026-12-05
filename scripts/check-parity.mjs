@@ -5,7 +5,21 @@ import path from "path";
 // (lib/content/profile.ts) has no match in a language, so EN/JA gaps are
 // visible at build time. Home skips such pins silently.
 
+// Also warns when a JA post repeats its EN counterpart's case-study text
+// fields word for word (an untranslated copy).
+
 const CWD = process.cwd();
+const LOCALISED_FIELDS = [
+  "heroAlt",
+  "metricPills",
+  "role",
+  "timeline",
+  "context",
+  "aiDisclosure",
+  "client",
+  "industry",
+  "duration",
+];
 const CONTENT_INDEX_PATH = path.join(CWD, "app", "data", "content-index.json");
 const PROFILE_PATH = path.join(CWD, "lib", "content", "profile.ts");
 
@@ -54,6 +68,27 @@ async function checkParity() {
     for (const line of missing) console.warn(`  - ${line}`);
   } else {
     console.log("check-parity: every Home pin exists in EN and JA.");
+  }
+
+  // Case-study text fields must be translated, not copied from the other
+  // locale (docs/publish.md, "Project frontmatter").
+  const keyOf = (w) => w.filePath.replace(/^.*\/posts(?:-ja)?\//, "");
+  const enByKey = new Map(writings.filter((w) => langOf(w) === "en").map((w) => [keyOf(w), w]));
+  const untranslated = [];
+  for (const ja of writings.filter((w) => langOf(w) === "ja")) {
+    const en = enByKey.get(keyOf(ja));
+    if (!en) continue;
+    for (const field of LOCALISED_FIELDS) {
+      const a = en.metadata?.[field];
+      const b = ja.metadata?.[field];
+      if (a != null && b != null && JSON.stringify(a) === JSON.stringify(b)) {
+        untranslated.push(`${keyOf(ja)}: ${field}`);
+      }
+    }
+  }
+  if (untranslated.length) {
+    console.warn(`check-parity: ${untranslated.length} case-study field(s) identical in EN and JA (translate them):`);
+    for (const line of untranslated) console.warn(`  - ${line}`);
   }
 }
 

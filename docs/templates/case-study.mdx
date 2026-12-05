@@ -3,9 +3,19 @@ title: "Client / product name — one-line result"
 publishedAt: "YYYY-MM-DD"
 summary: "One sentence: what shipped, for whom, and the outcome. This is what shows in cards and search results."
 tags: ["casestudy"]
-track: "ai-engineering"
+project: "ProjectID"
 lead: true
+track: "ai-engineering"
+tier: "flagship"
+heroImage: "/images/projects/projectid/hero.webp"
+heroAlt: "What the hero image shows, for a reader who can't see it"
 role: "e.g. Solo engineer / Tech lead / Contractor"
+timeline: "e.g. 5 weeks, 2026"
+context: "e.g. B2B client work for a major manufacturer"
+metricPills: ["e.g. 12 → 0 false positives", "29 → 21 flags", "Zero silent auto-dismissal"]
+aiDisclosure: "e.g. Diagrams recreated by hand; prose drafted by me, proofread with AI."
+liveDemoUrl: "https://example.com"
+deepDiveSlugs: ["e.g. a-follow-up-post-slug"]
 client: "Type of client, not the name, unless permitted — e.g. SME logistics operator"
 industry: "e.g. Regulatory compliance"
 duration: "e.g. 6 weeks"
@@ -14,17 +24,29 @@ status: "pilot"
 confidential: false
 ---
 
-<!--
-Delete this comment block before publishing. Section skeleton:
+{/*
+Delete this comment block before publishing. Every case-study field above is
+optional: drop what doesn't apply (see docs/publish.md, "Project frontmatter").
 
-1. Result — already covered by the ResultBlock above (from
-   `role`, `client`, `industry`, `duration`, `stack`, `status`). Don't
-   repeat it verbatim here; use the body to earn it.
+- `tier: "flagship"` (or any of heroImage, timeline, context, metricPills,
+  aiDisclosure, liveDemoUrl) renders CaseStudyHeader above the body; without
+  them the post gets the older ResultBlock. `tier: "lab"` puts the project in
+  Research, Systems & Labs on /projects.
+- Hero and card images live in public/images/projects/<project-slug>/.
+- metricPills: at most 3, short. Localised fields (heroAlt, metricPills, role,
+  timeline, context, aiDisclosure, client, industry, duration) get their own
+  Japanese values in the JA post; the rest are shared.
+- Write DecisionBlock JSX in the vault note itself, so updates keep it.
+
+Section skeleton:
+
+1. Snapshot — already covered by the header above. Don't repeat it
+   verbatim here; use the body to earn it.
 2. Context & constraint — what the business actually needed, and the
    real-world limit that made it hard (data quality, latency, cost,
    trust, headcount).
-3. System — what was built. A `<Figure>` architecture diagram belongs
-   here once the component exists (components/posts/mdx.tsx).
+3. Decisions — one <DecisionBlock> per key decision (situation, options
+   rejected, rationale, consequence, optional visual as children).
 4. Evaluation — how you know it works: eval harness, ground truth,
    metric, before/after numbers. No adjectives without a number.
 5. What I chose not to do — the scope you deliberately left out, and
@@ -34,13 +56,21 @@ Delete this comment block before publishing. Section skeleton:
    (why this model, why this vector store, etc).
 
 If any client detail can't be named, set `confidential: true` instead
-of vague language — the ResultBlock renders an anonymisation note
+of vague language — the header renders an anonymisation note
 automatically.
--->
+*/}
 
 ## Context & constraint
 
-## System
+## Decisions
+
+<DecisionBlock
+  title="The decision, as a short claim"
+  situation="What was happening and why a decision was needed."
+  optionsRejected={["An option you considered", "Another option"]}
+  rationale="Why you chose this one."
+  consequence="What happened as a result, with a number if you have one."
+/>
 
 ## Evaluation
 

@@ -1,9 +1,12 @@
 // Step 0 content pruning (2026-12-05): 21 posts retired (Interlixir, Strobe
 // AWS/Cognito, ML Lab 101, superseded notes) plus the Interlixir and Strobe
 // project pages. Three Strobe RAG/eval notes stay as standalone /posts/<slug>.
-const retiredPostSlugs =
-  "my-lambda-couldnt-reach-the-cache-so-i-moved-the-api-into-a-container|strobe-assistant-extending-strobe-with-an-ai-agent|migrating-a-traditional-monolithic-backend-to-a-cloud-native-serverless-microservices-architecture|strobe-assistant-part-1-aws-target-groups-and-application-load-balancer-alb|strobe-assistant-part-2-how-aws-ecs-glues-tasks-albs-target-groups-etc-together|strobe-assistant-part-3-acp-mcp-pipeline|four-things-called-username-an-email-vs-username-login-bug-in-amazon-cognito|sign-in-once-verify-anywhere-how-cognito-tokens-work|own-the-buffer-18-dead-lettered-photos|cnn-kernels-and-convolution|cnn-receptive-fields|regularisation|understanding-the-roc-curve|autoencoders-from-the-inside-out|from-points-to-clouds-how-vaes-learn-to-generate|ask-match-blend-the-simple-idea-behind-transformer-attention|from-keeping-up-to-enjoying-it-how-ai-changed-the-way-i-study-machine-learning|show-dont-tell-getting-claude-to-write-the-prompt-recraft-needed|ai-productivity-gains-not-evenly-shared|llms-cant-run-code-how-tool-calling-actually-works";
+// The retired slugs and project IDs live in app/data/retired.json, which the
+// content index and the publishing pipeline also read, so a retired post
+// can't be republished by accident.
+const retired = require("./app/data/retired.json");
 const retiredStitchSlug = "lost-in-translation-lost-in-context-my-first-try-at-google-stitch";
+const retiredPostSlugs = retired.posts.filter((slug) => slug !== retiredStitchSlug).join("|");
 const retainedStrobeSlugs =
   "measuring-retrieval-honestly-with-n-25|when-the-rag-corpus-is-user-generated|making-a-small-model-use-tools-and-the-15-second-url";
 const retiredSeries = "ai-and-design|ai-agent|ml-lab|cnn|autoencoders|transformers|ml-metrics|reflection|workflows|AWS|strobe-assistant";
