@@ -10,6 +10,16 @@ const SERIES_TITLES = JSON.parse(
   fs.readFileSync(path.join(CWD, "app", "data", "series.json"), "utf-8")
 );
 
+// Retired post slugs and project IDs (also read by next.config.js and the
+// publishing pipeline): a post with either fails the build.
+const RETIRED_DATA = JSON.parse(
+  fs.readFileSync(path.join(CWD, "app", "data", "retired.json"), "utf-8")
+);
+const RETIRED = {
+  posts: new Set(RETIRED_DATA.posts),
+  projects: new Set(RETIRED_DATA.projects),
+};
+
 const CONTENT = {
   writings: {
     kind: "writing",
@@ -241,6 +251,11 @@ function buildIndexSectionForLang(sectionKey, config, lang, baseDir) {
       );
     }
     seenSlugs.set(slug, absFilePath);
+    if (RETIRED.posts.has(slug)) {
+      throw new Error(
+        `Retired post ${path.relative(CWD, absFilePath)}: "${slug}" is listed in app/data/retired.json and redirected in next.config.js. Delete the file, or, to bring the post back on purpose, remove it from both first.`
+      );
+    }
 
     const raw = fs.readFileSync(absFilePath, "utf-8");
     const meta = parseFrontmatter(raw, absFilePath);
@@ -299,6 +314,11 @@ function buildIndexSectionForLang(sectionKey, config, lang, baseDir) {
     if (meta.project != null && !(typeof meta.project === "string" && /^\S{1,12}$/.test(meta.project))) {
       throw new Error(
         `Invalid frontmatter in ${path.relative(CWD, absFilePath)}: project must be one word of at most 12 characters`
+      );
+    }
+    if (typeof meta.project === "string" && RETIRED.projects.has(meta.project)) {
+      throw new Error(
+        `Invalid frontmatter in ${path.relative(CWD, absFilePath)}: project "${meta.project}" is retired (app/data/retired.json). Remove \`project\` to make it a standalone post, or pick a live project.`
       );
     }
     if (meta.project != null && series) {

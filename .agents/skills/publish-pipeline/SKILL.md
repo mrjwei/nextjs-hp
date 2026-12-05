@@ -50,12 +50,12 @@ Set by the author:
 
 | Property | Meaning | If missing |
 | --- | --- | --- |
-| `status` | One of `Drafting`, `Review` (a translation waiting for the author), `Ready`, `Updated` (a published note edited by the author: `/update-pipeline`), `Published`. | Not a pipeline note, though a note passed by path counts as Ready. Empty → Drafting. Several or unknown → invalid. |
+| `status` | One of `Drafting`, `Review` (a translation waiting for the author), `Ready`, `Updated` (a published note edited by the author: `/update-pipeline`), `Published`, `Retired` (its post was taken off the site for good; see "Retired posts and projects"). | Not a pipeline note, though a note passed by path counts as Ready. Empty → Drafting. Several or unknown → invalid. |
 | `scheduledAt` | Queue order (earliest first) and the publish date unless `publishedAt` is set: the post is staged ahead and goes live on that day. A note staged late is still dated `scheduledAt` (and goes live at once if that day has passed). | Sorts last; the publish date is the day it's staged (live at once). |
 | `publishedAt` | Overrides the publish date. On a translation: always the original post's. | `scheduledAt`, else the publish day. |
 | `series` | Folder, e.g. `ai-agent`. A new folder starts a new series. | The agent decides (see "Series or project"). |
-| `project` | Project ID (one word, ≤12 chars, e.g. `Strobe`); lists the post under `/projects`. | The agent decides (see "Series or project"). |
-| `note` | `;`-separated instructions applied when publishing (e.g. `lead: true`, case-study fields, editing requests). | None. |
+| `project` | Project ID (one word, ≤12 chars, e.g. `ManualProof`); lists the post under `/projects`. Never a retired ID. | The agent decides (see "Series or project"). |
+| `note` | `;`-separated instructions applied when publishing (e.g. `lead: true`, `tier: flagship`, other case-study fields, editing requests). | None. |
 | `requireTranslate` | Checkbox: translate after publishing. Explicitly `false` also makes the post single-language for placeholders and links. | false (but placeholders are made in both locales, see below) |
 | `reviewTranslation` | `flagged` / `always` / `never`, read from the original (see "Translation review"). | `flagged`; any other value → `flagged`, and report it. |
 | `title` | Post title. | The H1 opening the body, else the filename without a `✅` prefix. |
@@ -75,6 +75,18 @@ The vault's `status` never goes into a post (case studies have their own site `s
 
 Every post belongs to exactly one series or one project, never both. A series is a topic folder (e.g. `ai-agent`) whose posts have no `project`. A project is a project ID, not a folder: its posts sit at the root of the locale tree, each with the ID. A post never has a `project` while in a series folder, and a series folder never holds a project's posts. The publish stage decides which (`stages/publish.md` step 2); a translation follows its original.
 
+## Case-study posts
+
+A project's lead post can carry the case-study fields listed in `docs/publish.md` ("Project frontmatter"): `tier`, `heroImage`, `heroAlt`, `role`, `timeline`, `context`, `metricPills` (at most 3), `aiDisclosure`, `liveDemoUrl`, `deepDiveSlugs`, plus the older `client`, `industry`, `duration`, `stack`, `status`, `confidential`. They come from the note's `note` (or a replaced placeholder, or the staged post on a restage), never invented. Setting any of `heroImage`, `timeline`, `context`, `metricPills`, `aiDisclosure`, `liveDemoUrl`, or `tier: flagship` swaps the post's `ResultBlock` for `CaseStudyHeader`.
+
+- **Localised fields.** `heroAlt`, `metricPills`, `role`, `timeline`, `context`, `aiDisclosure`, `client`, `industry` and `duration` are reader-facing text: each locale's post has its own wording. The translate stage writes their translations into the translation note's `note`; everything else (`tier`, `heroImage`, `liveDemoUrl`, `deepDiveSlugs`, `stack`, `status`, `confidential`, `track`, `lead`) is shared and copied from the original post. The build warns (`check-parity`) when a JA post repeats an EN field word for word.
+- **Body components.** Case-study components registered in `components/posts/mdx.tsx` (`<DecisionBlock>`, `<CaseStudyHeader>`, and any added later) are written in the vault note itself, as the same JSX the post uses, so `/update-pipeline` (which copies the note's body as is) never drops them. Conversion keeps them verbatim; translation translates their text props and children only. See `stages/publish.md` step 3.
+- **Hero and card images** go to `public/images/projects/<project-slug>/` (`getProjectSlug`: the ID lowercased, e.g. `manualproof`), and `heroImage` points there. Body images keep `public/<post-slug>/`.
+
+## Retired posts and projects
+
+`app/data/retired.json` lists retired post slugs and project IDs; `next.config.js` redirects the posts, and the build fails on a post with a retired slug or a retired `project`. Their vault notes get `status: Retired` (the author sets it): `queue.sh` treats them as idle and reports a Ready, Updated or Stage note whose `sitePath` is retired as `invalid`. Never republish, restage, translate or placeholder a retired post, and never give a post a retired project ID; a link to one becomes plain text (`links.mjs` prints `retired`). Bringing one back is a deliberate change: remove it from `retired.json` and its redirects first.
+
 ## Placeholders
 
 A placeholder is a post with `placeholder: true`: a "coming soon" stand-in for a post that's linked to but not published yet. The publish stage makes them in both locales whenever a post links to a missing post, except for a single-language target (its note has `requireTranslate: false`), which keeps its one version and is linked to from both locales. A placeholder is never a publication: its note stays Drafting, its original's `translated` stays false, after-publish never links a note to one, publish replaces one at its path, and translate translates over one.
@@ -86,7 +98,8 @@ A placeholder is a post with `placeholder: true`: a "coming soon" stand-in for a
 | Note's frontmatter (checked top to bottom) | action | Do |
 | --- | --- | --- |
 | several/unknown `status`, or a date not `YYYY-MM-DD` | `invalid` | Report `detail`. |
-| `status` empty or Drafting | `idle` | Nothing. |
+| `status` empty, Drafting or Retired | `idle` | Nothing. |
+| Ready, Updated or Stage, with a retired `sitePath` | `invalid` | Report `detail`: set the note to Retired. |
 | Stage | `finalise` | `finalise-post-draft`'s (it writes the draft and sets Ready): skip. |
 | Review | `review` | Report as waiting for the author. |
 | Ready, no `stagedHash`, or one that no longer matches the note (detail starts `restage`) | `publish-translation` (has `translationOf`) or `publish` | publish → after-publish → for an original: translate if `requireTranslate` → if the translation is Ready: publish → after-publish |
@@ -151,5 +164,5 @@ Needs you
 - Review: <translation note>: "<quote>" (reason); …
 - Blocked: <note>: <why> (with the PR's URL when one is left open)
 - Invalid: <note>: <detail>
-- Check: <non-trivial edit, PII replacement, new tag or series title, a wikilink left as plain text, a note whose body wasn't synced (conflict or none), …>
+- Check: <non-trivial edit, PII replacement, new tag or series title, new project and its tier, a wikilink left as plain text (including links to retired posts), a note whose body wasn't synced (conflict or none), a new project missing a thumbnail or scope badge, …>
 ```

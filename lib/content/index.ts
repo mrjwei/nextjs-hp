@@ -4,6 +4,7 @@ import { cache } from "react"
 import { z } from "zod"
 import { getContentBaseDir, type ContentLang } from "@/lib/content/config"
 import seriesTitles from "@/app/data/series.json"
+import retired from "@/app/data/retired.json"
 import {
   getPostHref,
   getProjectSlug,
@@ -470,7 +471,11 @@ function byNewest(a: TContentMeta, b: TContentMeta) {
 
 export { getPostHref, getProjectSlug, getProjectHref, getProjectPostHref }
 
-const RETIRED_PROJECT_IDS = new Set(["Interlixir", "Strobe"])
+// Retired project IDs (app/data/retired.json): never listed, even if a post
+// still carries one. The content index rejects them at build time too.
+const RETIRED_PROJECT_IDS = new Set<string>(retired.projects)
+// Fallback tier for projects whose posts don't set `tier` in frontmatter.
+// New projects should set `tier` on their lead post instead of being added here.
 const FLAGSHIP_PROJECT_IDS = new Set([
   "ManualProof",
   "FuelDelivery",
