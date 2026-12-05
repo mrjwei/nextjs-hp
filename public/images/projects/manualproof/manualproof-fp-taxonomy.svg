@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680">
+  <!-- Background Canvas -->
+  <rect x="0" y="0" width="1200" height="680" fill="#F8FAFC" />
+
+  <!-- Header -->
+  <text x="48" y="50" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#0F172A">False-Positive Taxonomy: A UI Cannot Make a Wrong Flag Right</text>
+  <text x="48" y="76" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" fill="#475569">Cataloguing false positives by failure mode showed which layer owned the fix — preprocessing, matching logic, or the human review screen.</text>
+
+  <!-- Column Headers -->
+  <rect x="48" y="106" width="1104" height="38" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <text x="70" y="130" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#334155">FAILURE MODE</text>
+  <text x="308" y="130" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#334155">INVENTED EXAMPLE</text>
+  <text x="646" y="130" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#334155">ROOT CAUSE</text>
+  <text x="946" y="130" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#334155">FIX LAYER &amp; ACTION</text>
+
+  <!-- Row 1: PDF Line-Wrap Spaces -->
+  <rect x="48" y="156" width="1104" height="110" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.25" />
+  <rect x="48" y="156" width="8" height="110" rx="4" fill="#2563EB" />
+  <text x="72" y="192" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#0F172A">1. Stray PDF spaces</text>
+  <text x="72" y="216" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#64748B">12 of 29 baseline typo flags</text>
+
+  <rect x="308" y="176" width="312" height="68" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+  <text x="324" y="203" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#B91C1C">"くださ い"  /  "デバ イス"</text>
+  <text x="324" y="227" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#475569">Flagged as typos; no space exists in the PDF</text>
+
+  <text x="646" y="200" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#0F172A">Our code joined visual PDF lines</text>
+  <text x="646" y="220" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#0F172A">with spaces — fine in English,</text>
+  <text x="646" y="240" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#0F172A">word-splitting in Japanese.</text>
+
+  <rect x="946" y="174" width="186" height="24" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1" />
+  <text x="1039" y="190" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#1D4ED8">PREPROCESSING (FIXED)</text>
+  <text x="946" y="218" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#0F172A">CJK-aware space normaliser</text>
+  <text x="946" y="238" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#15803D">12 → 0 flags on same 20p</text>
+
+  <!-- Row 2: Substring Match Inside Longer Word -->
+  <rect x="48" y="280" width="1104" height="110" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.25" />
+  <rect x="48" y="280" width="8" height="110" rx="4" fill="#2563EB" />
+  <text x="72" y="316" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#0F172A">2. Substring false hit</text>
+  <text x="72" y="340" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#64748B">Rule-based terminology check</text>
+
+  <rect x="308" y="300" width="312" height="68" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+  <text x="324" y="327" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#B91C1C">"フタ" flagged inside "アフター"</text>
+  <text x="324" y="351" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#475569">EN analogue: banned "lid" matching "valid"</text>
+
+  <text x="646" y="324" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#0F172A">Plain substring matching ignored</text>
+  <text x="646" y="344" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#0F172A">word boundaries when checking</text>
+  <text x="646" y="364" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#0F172A">banned katakana terms.</text>
+
+  <rect x="946" y="298" width="186" height="24" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1" />
+  <text x="1039" y="314" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#1D4ED8">MATCHING LOGIC</text>
+  <text x="946" y="342" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#0F172A">Token-aware boundary rules</text>
+  <text x="946" y="362" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#475569">Fix upstream, not in UI</text>
+
+  <!-- Row 3: Structural Glue (Tables / TOC / Headers) -->
+  <rect x="48" y="404" width="1104" height="110" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.25" />
+  <rect x="48" y="404" width="8" height="110" rx="4" fill="#2563EB" />
+  <text x="72" y="440" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#0F172A">3. Glued layout blocks</text>
+  <text x="72" y="464" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#64748B">23 of 46 overlong-sentence FPs</text>
+
+  <rect x="308" y="424" width="312" height="68" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+  <text x="324" y="451" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#B91C1C">TOC entries + table cells merged</text>
+  <text x="324" y="475" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#475569">Read as one 140-character "sentence"</text>
+
+  <text x="646" y="448" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#0F172A">Sentence splitter ran over raw</text>
+  <text x="646" y="468" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#0F172A">page text including tables, page</text>
+  <text x="646" y="488" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#0F172A">headers, and warning boxes.</text>
+
+  <rect x="946" y="422" width="186" height="24" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1" />
+  <text x="1039" y="438" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#1D4ED8">PREPROCESSING (FIXED)</text>
+  <text x="946" y="466" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#0F172A">Trim headers &amp; strip tables /</text>
+  <text x="946" y="486" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#0F172A">warning blocks (unit-tested)</text>
+
+  <!-- Row 4: Semantic / Meaning-Reversing LLM Edits -->
+  <rect x="48" y="528" width="1104" height="110" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.25" />
+  <rect x="48" y="528" width="8" height="110" rx="4" fill="#D97706" />
+  <text x="72" y="564" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#0F172A">4. Unsafe LLM rewrites</text>
+  <text x="72" y="588" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#64748B">Identical or meaning-reversing</text>
+
+  <rect x="308" y="548" width="312" height="68" rx="6" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1" />
+  <text x="324" y="575" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#92400E">"prone to freezing" → "resistant"</text>
+  <text x="324" y="599" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#78350F">Inverts a safety caution (also 3 identical flags)</text>
+
+  <text x="646" y="572" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#0F172A">Model cannot verify physical</text>
+  <text x="646" y="592" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#0F172A">safety intent; antonym swaps</text>
+  <text x="646" y="612" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#0F172A">look grammatically fluent.</text>
+
+  <rect x="946" y="546" width="186" height="24" rx="12" fill="#FEF3C7" stroke="#FCD34D" stroke-width="1" />
+  <text x="1039" y="562" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#B45309">HUMAN REVIEW UI</text>
+  <text x="946" y="590" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#0F172A">Show evidence in context;</text>
+  <text x="946" y="610" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">never auto-apply or hide</text>
+
+  <!-- Footer -->
+  <text x="48" y="664" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#64748B">Counts from a 20-page sample of one manual. All example strings are invented or paraphrased to protect client confidentiality.</text>
+</svg>

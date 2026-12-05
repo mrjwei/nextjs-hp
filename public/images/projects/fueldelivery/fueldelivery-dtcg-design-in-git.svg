@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 620" width="1280" height="620">
+  <!-- Light Canvas -->
+  <rect x="0" y="0" width="1280" height="620" fill="#FFFFFF" />
+
+  <!-- Header -->
+  <text x="48" y="48" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" fill="#0F172A">DTCG Token &amp; Design-in-Git Architecture</text>
+  <text x="48" y="74" font-family="system-ui, -apple-system, sans-serif" font-size="14" fill="#475569">How written design intent, W3C DTCG tokens, and a mandatory human review gate align Figma, AI agents, and shadcn/ui v2 code</text>
+
+  <!-- COLUMN 1: SOURCE OF INTENT (Git / Markdown) -->
+  <rect x="48" y="108" width="336" height="456" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+  <text x="72" y="140" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#475569" letter-spacing="1">1. WRITTEN DESIGN INTENT (REPO)</text>
+
+  <!-- Card 1A -->
+  <rect x="72" y="158" width="288" height="114" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.25" />
+  <text x="90" y="184" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#0F172A">design-context.md</text>
+  <text x="90" y="206" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#475569">• W3C DTCG dot-path tokens</text>
+  <text x="90" y="226" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#475569">  (spacing.inner.large = 16px)</text>
+  <text x="90" y="246" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#475569">• Component inventory &amp; naming</text>
+
+  <!-- Card 1B -->
+  <rect x="72" y="288" width="288" height="114" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.25" />
+  <text x="90" y="314" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#0F172A">CLAUDE.md Rules</text>
+  <text x="90" y="336" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#475569">• Never detach instances</text>
+  <text x="90" y="356" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#475569">• Bind every fill &amp; spacing token</text>
+  <text x="90" y="376" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#475569">• Duplicate closest live frame</text>
+
+  <!-- Card 1C -->
+  <rect x="72" y="418" width="288" height="122" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5" />
+  <text x="90" y="444" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1E40AF">Decision Records (D-001…)</text>
+  <text x="90" y="466" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#1E3A8A">• Why brand &amp; widget tokens stay</text>
+  <text x="90" y="484" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#1E3A8A">  separate despite same hex</text>
+  <text x="90" y="504" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#1E3A8A">• Superseded, never edited in place</text>
+
+  <!-- Arrow Col 1 -> Col 2 -->
+  <line x1="384" y1="336" x2="432" y2="336" stroke="#3B82F6" stroke-width="2.5" fill="none" />
+  <polygon points="430,329 444,336 430,343" fill="#3B82F6" />
+
+  <!-- COLUMN 2: GOVERNED EXECUTION LOOP -->
+  <rect x="446" y="108" width="388" height="456" rx="14" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5" />
+  <text x="470" y="140" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#1D4ED8" letter-spacing="1">2. AI DESIGN-OPS + HUMAN GATE</text>
+
+  <!-- Step 1 -->
+  <rect x="470" y="158" width="340" height="68" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.25" />
+  <text x="488" y="184" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0F172A">/transcribe → /make-plan</text>
+  <text x="488" y="206" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#475569">Local Whisper + context → dated plan .md</text>
+
+  <!-- Arrow down -->
+  <line x1="640" y1="226" x2="640" y2="250" stroke="#3B82F6" stroke-width="2" fill="none" />
+  <polygon points="634,248 640,258 646,248" fill="#3B82F6" />
+
+  <!-- Step 2: HUMAN REVIEW GATE -->
+  <rect x="470" y="260" width="340" height="82" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2" />
+  <text x="488" y="286" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#92400E">HUMAN REVIEW GATE (ENFORCED)</text>
+  <text x="488" y="308" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#78350F">/build-plan halts if ## Open Questions remain</text>
+  <text x="488" y="326" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#78350F">Designer resolves scope &amp; trade-offs first</text>
+
+  <!-- Arrow down -->
+  <line x1="640" y1="342" x2="640" y2="366" stroke="#3B82F6" stroke-width="2" fill="none" />
+  <polygon points="634,364 640,374 646,364" fill="#3B82F6" />
+
+  <!-- Step 3 -->
+  <rect x="470" y="376" width="340" height="72" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.25" />
+  <text x="488" y="402" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0F172A">/build-plan &amp; /consistency</text>
+  <text x="488" y="424" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#475569">Claude Code + Figma MCP builds in-context</text>
+  <text x="488" y="440" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#64748B">Audits layers, spacing &amp; token bindings before fix</text>
+
+  <!-- Arrow down -->
+  <line x1="640" y1="448" x2="640" y2="472" stroke="#3B82F6" stroke-width="2" fill="none" />
+  <polygon points="634,470 640,480 646,470" fill="#3B82F6" />
+
+  <!-- Step 4 -->
+  <rect x="470" y="482" width="340" height="58" rx="10" fill="#0F172A" />
+  <text x="488" y="506" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">By-Product: Dated Decision Log</text>
+  <text x="488" y="525" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#93C5FD">Reviewed &amp; appended back to design-context.md</text>
+
+  <!-- Feedback loop arrow from Step 4 back to Col 1 -->
+  <path d="M 470 512 L 414 512 L 414 480 L 372 480" fill="none" stroke="#64748B" stroke-width="1.75" stroke-dasharray="5,4" />
+  <polygon points="374,474 362,480 374,486" fill="#64748B" />
+
+  <!-- Arrow Col 2 -> Col 3 -->
+  <line x1="834" y1="336" x2="882" y2="336" stroke="#3B82F6" stroke-width="2.5" fill="none" />
+  <polygon points="880,329 894,336 880,343" fill="#3B82F6" />
+
+  <!-- COLUMN 3: SHARED OUTPUTS (PEOPLE & AGENTS) -->
+  <rect x="896" y="108" width="336" height="456" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+  <text x="920" y="140" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#475569" letter-spacing="1">3. SYNCHRONISED SURFACES</text>
+
+  <!-- Output 3A: Figma -->
+  <rect x="920" y="158" width="288" height="114" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.25" />
+  <text x="938" y="184" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Figma Screens &amp; Library</text>
+  <text x="938" y="206" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#475569">• Date-stamped comparison frames</text>
+  <text x="938" y="226" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#475569">• 11 badge &amp; 3 padding options</text>
+  <text x="938" y="246" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#475569">• Published components (no debt)</text>
+
+  <!-- Output 3B: shadcn/ui v2 -->
+  <rect x="920" y="288" width="288" height="114" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.25" />
+  <text x="938" y="314" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Design System v2 (Code)</text>
+  <text x="938" y="336" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#475569">• shadcn/ui + Radix + Tailwind v4</text>
+  <text x="938" y="356" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#475569">• Owned source code (AI-ready)</text>
+  <text x="938" y="376" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#475569">• Verified in Storybook stories</text>
+
+  <!-- Output 3C: Docs Site -->
+  <rect x="920" y="418" width="288" height="122" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.25" />
+  <text x="938" y="444" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Token &amp; Accessibility Docs</text>
+  <text x="938" y="466" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#475569">• Generated from DTCG token file</text>
+  <text x="938" y="486" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#475569">• "Why" column links to D-001…</text>
+  <text x="938" y="506" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#475569">• Non-colour status &amp; 200% zoom</text>
+
+  <!-- Bottom caption bar -->
+  <text x="640" y="596" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#64748B">Both teammates and AI coding agents read the same rules, tokens, and decision history — turning design intent into durable infrastructure.</text>
+</svg>

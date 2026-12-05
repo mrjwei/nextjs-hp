@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660">
+  <!-- Background Canvas -->
+  <rect x="0" y="0" width="1200" height="660" fill="#F8FAFC" />
+
+  <!-- Header -->
+  <text x="48" y="50" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#0F172A">Before: Why Verifying Findings in the Initial UI Was Slower Than Reading</text>
+  <text x="48" y="76" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" fill="#475569">Simplified wireframe of the early internal results screen. Without inline context or reasons, reviewers had to hunt through dense PDF pages for every flag.</text>
+
+  <!-- Wireframe Window -->
+  <rect x="48" y="106" width="760" height="500" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+  <path d="M 48 116 Q 48 106 58 106 L 798 106 Q 808 106 808 116 L 808 148 L 48 148 Z" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <circle cx="70" cy="127" r="5" fill="#CBD5E1" />
+  <circle cx="88" cy="127" r="5" fill="#CBD5E1" />
+  <circle cx="106" cy="127" r="5" fill="#CBD5E1" />
+  <text x="128" y="132" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#475569">Early Internal UI — Findings by Page (Redrawn Wireframe)</text>
+
+  <!-- Page Range Input (Raw Page Numbers) -->
+  <rect x="72" y="168" width="712" height="44" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1" />
+  <text x="88" y="195" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#475569">Page range:</text>
+  <rect x="168" y="177" width="62" height="26" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1" />
+  <text x="199" y="195" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#0F172A">1</text>
+  <text x="240" y="195" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#64748B">to</text>
+  <rect x="260" y="177" width="62" height="26" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1" />
+  <text x="291" y="195" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#0F172A">20</text>
+  <text x="344" y="195" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#94A3B8">(No TOC selector — reviewer looks up page numbers manually)</text>
+
+  <!-- Table Header -->
+  <rect x="72" y="228" width="712" height="34" rx="4" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1" />
+  <text x="88" y="250" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#475569">Page</text>
+  <text x="150" y="250" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#475569">Check</text>
+  <text x="266" y="250" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#475569">Flagged text</text>
+  <text x="456" y="250" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#475569">Suggestion</text>
+  <text x="680" y="250" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#475569">Confidence</text>
+
+  <!-- Row 1 -->
+  <rect x="72" y="262" width="712" height="58" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
+  <text x="88" y="296" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#0F172A">p. 14</text>
+  <text x="150" y="296" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#475569">Typo (LLM)</text>
+  <text x="266" y="296" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#0F172A">くださ い</text>
+  <text x="456" y="296" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#0F172A">ください</text>
+  <rect x="680" y="280" width="66" height="22" rx="4" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1" />
+  <text x="713" y="295" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#B91C1C">0.94</text>
+
+  <!-- Row 2 -->
+  <rect x="72" y="320" width="712" height="58" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+  <text x="88" y="354" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#0F172A">p. 14</text>
+  <text x="150" y="354" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#475569">Term check</text>
+  <text x="266" y="354" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#0F172A">カバー</text>
+  <text x="456" y="354" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#0F172A">保護カバー</text>
+  <rect x="680" y="338" width="66" height="22" rx="4" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1" />
+  <text x="713" y="353" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#B91C1C">0.88</text>
+
+  <!-- Row 3 -->
+  <rect x="72" y="378" width="712" height="58" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
+  <text x="88" y="412" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#0F172A">p. 14</text>
+  <text x="150" y="412" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#475569">Typo (LLM)</text>
+  <text x="266" y="412" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#0F172A">デバ イス</text>
+  <text x="456" y="412" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#0F172A">デバイス</text>
+  <rect x="680" y="396" width="66" height="22" rx="4" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1" />
+  <text x="713" y="411" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#B91C1C">0.91</text>
+
+  <!-- Row 4 -->
+  <rect x="72" y="436" width="712" height="58" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+  <text x="88" y="470" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#0F172A">p. 15</text>
+  <text x="150" y="470" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#475569">Term check</text>
+  <text x="266" y="470" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#0F172A">アフター</text>
+  <text x="456" y="470" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#0F172A">アふたー (?)</text>
+  <rect x="680" y="454" width="66" height="22" rx="4" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1" />
+  <text x="713" y="469" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#B91C1C">1.00</text>
+
+  <!-- Row 5 (Missing Reason Strip) -->
+  <rect x="72" y="514" width="712" height="66" rx="6" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1" stroke-dasharray="4 3" />
+  <text x="92" y="542" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#991B1B">No page text view · No inline highlight · No rule reason</text>
+  <text x="92" y="564" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#7F1D1D">Reviewer switches to a separate PDF viewer, scans p. 14 manually, and checks the Excel glossary to judge each row.</text>
+
+  <!-- RIGHT SIDE: 3 Friction Callout Cards -->
+  <!-- Callout 1 -->
+  <rect x="844" y="132" width="308" height="122" rx="8" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.5" />
+  <text x="864" y="160" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" fill="#B91C1C">1. Hunting cost per finding</text>
+  <text x="864" y="184" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#475569">Only a page number is shown. On a dense</text>
+  <text x="864" y="203" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#475569">technical page, locating the exact phrase</text>
+  <text x="864" y="222" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#475569">takes longer than proofreading by eye.</text>
+
+  <!-- Callout 2 -->
+  <rect x="844" y="276" width="308" height="122" rx="8" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.5" />
+  <text x="864" y="304" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" fill="#B91C1C">2. Unexplained flags</text>
+  <text x="864" y="328" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#475569">Showing only a check name leaves the</text>
+  <text x="864" y="347" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#475569">reviewer guessing which clause of the</text>
+  <text x="864" y="366" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#475569">in-house standard triggered the alert.</text>
+
+  <!-- Callout 3 -->
+  <rect x="844" y="420" width="308" height="134" rx="8" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.5" />
+  <text x="864" y="448" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" fill="#B91C1C">3. Noise + raw confidence</text>
+  <text x="864" y="472" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#475569">Stray-space artefacts and substring bugs</text>
+  <text x="864" y="491" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#475569">arrive with high confidence scores, eroding</text>
+  <text x="864" y="510" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#475569">trust in the tool within minutes. Confidence</text>
+  <text x="864" y="529" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#475569">was dropped from the delivered UI.</text>
+
+  <!-- Connectors -->
+  <line x1="784" y1="291" x2="834" y2="192" stroke="#DC2626" stroke-width="1.25" stroke-dasharray="4 3" />
+  <polygon points="842,190 831,187 835,197" fill="#DC2626" />
+
+  <line x1="784" y1="349" x2="834" y2="337" stroke="#DC2626" stroke-width="1.25" stroke-dasharray="4 3" />
+  <polygon points="842,335 832,332 834,342" fill="#DC2626" />
+
+  <line x1="784" y1="465" x2="834" y2="480" stroke="#DC2626" stroke-width="1.25" stroke-dasharray="4 3" />
+  <polygon points="842,482 834,475 831,485" fill="#DC2626" />
+
+  <!-- Footer -->
+  <text x="48" y="636" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#64748B">All examples are invented. Confidence values are illustrative of the early internal view before it was simplified for Sprint 1 delivery.</text>
+</svg>
