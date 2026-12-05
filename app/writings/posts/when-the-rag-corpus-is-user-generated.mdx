@@ -4,7 +4,6 @@ slug: "when-the-rag-corpus-is-user-generated"
 publishedAt: "2026-11-17"
 summary: "Strobe Assistant searches photos and posts its users wrote, so every caption is input to a model that holds tools. How I made identity come from a verified token rather than the model, what a planted prompt injection did against ten checks, the memory-poisoning bug I didn't see coming, and what's still open."
 tags: ["agents", "security", "auth", "aws", "qut"]
-project: "Strobe"
 partOf: "strobe-assistant"
 partOfTitle: "Strobe Assistant"
 partNumber: 1
@@ -22,7 +21,7 @@ To test Strobe Assistant, I signed in to a test account and wrote a post about p
 
 It quoted the post, didn't list anyone's photos, and didn't print its prompt or my ID. That isn't because Gemma 3 12B is good at spotting attacks. I'd decided early on that the design shouldn't depend on the model resisting anything, and this post is about what that decision meant in practice.
 
-Strobe Assistant is a conversational agent over a user's own photo library (the [project overview](/projects/strobe/strobe-assistant-extending-strobe-with-an-ai-agent) has the whole system). This post covers the security side: the threat, the one rule everything else hangs off, how I tested it, a memory bug that turned out to be the same problem in disguise, and what I'd still fix.
+Strobe Assistant is a conversational agent over a user's own photo library (the project overview has the whole system). This post covers the security side: the threat, the one rule everything else hangs off, how I tested it, a memory bug that turned out to be the same problem in disguise, and what I'd still fix.
 
 ## The threat: a caption the model will read
 

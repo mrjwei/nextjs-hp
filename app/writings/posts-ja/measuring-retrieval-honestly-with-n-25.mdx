@@ -4,7 +4,6 @@ slug: "measuring-retrieval-honestly-with-n-25"
 publishedAt: "2026-11-12"
 summary: "検索評価の一番の結果は「負け」でした。2つのインデックスを統合した構成のMRRは0.89で、片方だけの0.92を下回ったのです。対応のあるブートストラップ区間で設計を比較した方法、その負けがラベル付けの副産物だとわかった経緯、Reciprocal Rank Fusionが実際に何をしていたのか、そして25問で言えること・言えないことについて。"
 tags: ["evals", "ai", "aws", "qut"]
-project: "Strobe"
 partOf: "strobe-assistant"
 partOfTitle: "Strobe Assistant"
 partNumber: 3
@@ -20,7 +19,7 @@ partNumber: 3
 
 検索評価の一番の結果は「負け」でした。2つのインデックスを検索して結果を統合する構成、つまり私自身が推していた設計の平均逆順位(MRR)は0.89でした。画像インデックス単体は0.92で、対応のある比較の信頼区間は、その差がノイズではないことを示していました。
 
-本稿では、その数字が結局何を意味していたのか、評価からほかに何がわかったのか、そして25問という規模をどこまで信用できるのかを書きます。これはStrobe Assistantプロジェクトの一部で、Strobe Assistantはユーザー自身の写真と投稿を対象にしたチャットエージェントです。システム全体は[プロジェクトの概要](/ja/projects/strobe/strobe-assistant-extending-strobe-with-an-ai-agent)にまとめています。
+本稿では、その数字が結局何を意味していたのか、評価からほかに何がわかったのか、そして25問という規模をどこまで信用できるのかを書きます。これはStrobe Assistantプロジェクトの一部で、Strobe Assistantはユーザー自身の写真と投稿を対象にしたチャットエージェントです。システム全体はプロジェクトの概要にまとめています。
 
 ## なぜインデックスが2つあるのか
 

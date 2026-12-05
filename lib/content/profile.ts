@@ -65,7 +65,7 @@ export const highlights: { projects: string[]; posts: string[] } = {
   // "UIUX" is the WAmazing booking-form case study: JA only by design (its
   // audience is Japan), so check-parity's "no EN version" warning for it is
   // expected. DEN and KOD go to the front when their case studies land.
-  projects: ["FuelDelivery", "UIUX", "Strobe", "AI+Sec", "LingoBun"],
+  projects: ["FuelDelivery", "UIUX", "AI+Sec", "LingoBun"],
   // Post slugs (the file name without .mdx), e.g. "ai-design-guidelines".
   posts: [
     "i-was-reinventing-git-in-figma",
