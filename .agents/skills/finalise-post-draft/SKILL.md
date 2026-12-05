@@ -7,11 +7,12 @@ description: "Finalise Jesse's blog post drafts in the Stage lane of Posts.base:
 
 Jesse writes blog posts as notes in his Obsidian vault and tracks them on a kanban board, `Posts.base`, grouped by the `status` frontmatter property: **Drafting → Stage → Review → Ready → Updated → Published**. When he moves a note into **Stage**, he wants it finished: proofread, fact-checked, filled out where it's incomplete, given diagrams where they help, and set to **Ready**.
 
-This skill covers the *writing* phase. A separate skill, `publish-pipeline`, picks up Ready notes and publishes them. It only proofreads lightly, and it stops on unfinished drafts. So anything this skill leaves half done gets stuck there, and anything it gets wrong goes out under Jesse's name. **When `run-board` (this plugin's scheduled run) calls this skill, `publish-pipeline` stages every note you set Ready in the same run, with no one reviewing it in between. A note whose `scheduledAt` is today, in the past or empty goes live straight away.** Only set Ready when you'd be comfortable with that.
+This skill covers the *writing* phase. A separate skill, `publish-pipeline`, picks up Ready notes and publishes them. It only proofreads lightly, and it stops on unfinished drafts. So anything this skill leaves half done gets stuck there, and anything it gets wrong goes out under Jesse's name. **When the scheduled `run-board` workflow calls this skill, `publish-pipeline` stages every note you set Ready in the same run, with no one reviewing it in between. A note whose `scheduledAt` is today, in the past or empty goes live straight away.** Only set Ready when you'd be comfortable with that.
 
 ## Where things are
 
 - Vault: `/Users/jessewei/projects/Notes`. In a Cowork session with the folder connected, it's `$HOME/mnt/Notes` in the device shell. Work on the files in place on Jesse's Mac; don't copy them elsewhere to edit them.
+- Run commands that use `.agents/skills/` from the site repo root (`~/projects/nextjs-hp`).
 - Board: `Notes/Posts.base`. Drafts live anywhere in the vault (e.g. `CAB432/Assignment 3/`, `ML & AI/Transformers/`), not in a single folder.
 - The vault is a git repo. Don't commit. Jesse reviews your changes with `git diff` and commits himself.
 - Template frontmatter (`Templates/Post.md`):
@@ -29,7 +30,7 @@ This skill covers the *writing* phase. A separate skill, `publish-pipeline`, pic
 - **Paths given:** process those notes, whatever their status, but say so if a note isn't in Stage.
 - **No paths:** process every note in the Stage lane: the `finalise` lines of
   ```bash
-  bash ${CLAUDE_SKILL_DIR}/../publish-pipeline/queue.sh | awk -F'\t' '$1 == "finalise" { print $3 }'
+  bash .agents/skills/publish-pipeline/queue.sh | awk -F'\t' '$1 == "finalise" { print $3 }'
   ```
   (paths relative to the vault; it reads frontmatter only, handles list and scalar `status`, and skips `Templates/`). Plain `grep` finds nothing in the vault (its `.gitignore` is `*`), so don't search it any other way.
 - **Nothing in Stage:** say so and stop.

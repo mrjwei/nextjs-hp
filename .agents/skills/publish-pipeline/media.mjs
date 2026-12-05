@@ -17,7 +17,7 @@
 //
 // Needs sharp (a devDependency of the site repo: run `npm install` once) and ffmpeg (for video).
 // Run it from the site repo's root: sharp is loaded from that repo's node_modules, since this
-// script lives in the post-pipeline plugin, which may be installed outside the repo.
+// script runs from the repo and uses its node_modules.
 // Usage: node <publish-pipeline skill folder>/media.mjs public/<folder>/<file>...
 import fs from "node:fs";
 import path from "node:path";
