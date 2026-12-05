@@ -33,7 +33,10 @@ export function ProjectCard({
       thumbnailAlt={thumbnailAlt}
       metricPills={metricPills}
       scopeBadge={display.scopeBadge}
-      wrapperProps={{ "data-work-track": project.track ?? "" }}
+      wrapperProps={{
+        "data-work-track": project.track ?? "",
+        "data-project-tier": project.tier ?? "",
+      }}
     />
   )
 }

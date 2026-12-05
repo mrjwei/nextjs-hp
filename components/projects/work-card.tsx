@@ -49,9 +49,13 @@ export function WorkCard({
     summary = "",
     result,
     industry,
+    context,
     publishedAt,
     stack,
     project,
+    heroImage: metadataHeroImage,
+    heroAlt: metadataHeroAlt,
+    metricPills: metadataMetricPills,
   } = work.metadata ?? {}
   // getPostHref is getWritingHref's pure core: lib/content reads the fs, so
   // this client component can't import that one.
@@ -59,11 +63,16 @@ export function WorkCard({
   const showArticleCount = !!articleCount && articleCount > 1
   const parsedYear = publishedAt ? new Date(publishedAt).getFullYear() : Number.NaN
   const year = Number.isNaN(parsedYear) ? "" : String(parsedYear)
-  const eyebrow = [industry, year].filter(Boolean).join(" · ")
+  const eyebrow = [context ?? industry, year].filter(Boolean).join(" · ")
   const resultLine = result || summary
   const isFlagship = variant === "flagship"
   const isLab = variant === "lab"
-  const pillsToShow = isFlagship && metricPills?.length ? metricPills.slice(0, 3) : []
+  const imageSrc = thumbnail ?? metadataHeroImage
+  const imageAlt = thumbnailAlt ?? metadataHeroAlt ?? title
+  const pillsToShow =
+    variant !== "lab"
+      ? (metricPills?.length ? metricPills : metadataMetricPills ?? []).slice(0, 3)
+      : []
 
   return (
     <div
@@ -87,12 +96,12 @@ export function WorkCard({
         eventName="work_card_click"
         eventParams={{ slug: work.slug, title }}
       >
-        {isFlagship && (
+        {(isFlagship || (variant === "default" && imageSrc)) && (
           <div className="relative aspect-[16/10] w-full overflow-hidden rounded-t-lg border-b border-[var(--border-subtle)] bg-[var(--surface-sunken)]">
-            {thumbnail ? (
+            {imageSrc ? (
               <Image
-                src={thumbnail}
-                alt={thumbnailAlt || title}
+                src={imageSrc}
+                alt={imageAlt}
                 fill
                 sizes="(min-width: 768px) 50vw, 100vw"
                 className="object-cover object-top transition-transform duration-300 ease-[var(--ease-out)] group-hover:scale-[1.02]"
@@ -106,14 +115,17 @@ export function WorkCard({
             )}
           </div>
         )}
-
         <div
           className={clsx(
             "flex flex-1 flex-col justify-between",
             isLab ? "p-5" : "p-6"
           )}
         >
-          <div className={clsx({ "pr-20": project && !isFlagship })}>
+          <div
+            className={clsx({
+              "pr-20": project && !isFlagship && !(variant === "default" && imageSrc),
+            })}
+          >
             <div className="flex flex-wrap items-center gap-2">
               {eyebrow && <span className="eyebrow">{eyebrow}</span>}
               {isLab && scopeBadge && (

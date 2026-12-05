@@ -62,6 +62,11 @@ export type TMetadata = {
   // Case-study fields (all optional).
   result?: string
   role?: string
+  timeline?: string
+  context?: string
+  aiDisclosure?: string
+  liveDemoUrl?: string
+  deepDiveSlugs?: string[]
   client?: string
   industry?: string
   duration?: string
@@ -122,6 +127,13 @@ const dateSchema = z
 
 const projectTierSchema = z.enum(["flagship", "lab"])
 
+const liveDemoUrlSchema = z
+  .string()
+  .min(1)
+  .refine((value) => value.startsWith("/") || /^https?:\/\//i.test(value), {
+    message: "liveDemoUrl must be a relative path starting with / or an http(s) URL",
+  })
+
 const workTrackSchema = z.enum([
   "transformation",
   "ai-engineering",
@@ -147,8 +159,8 @@ const baseFrontmatterSchema = z.object({
   partNumber: z.number().int().positive().optional(),
   lead: z.boolean().optional(),
   tier: projectTierSchema.optional(),
-  heroImage: z.string().optional(),
-  heroAlt: z.string().optional(),
+  heroImage: z.string().min(1).optional(),
+  heroAlt: z.string().min(1).optional(),
   metricPills: z.array(z.string().min(1)).max(3).optional(),
   track: workTrackSchema.optional(),
   draft: z.boolean().optional(),
@@ -159,6 +171,11 @@ const baseFrontmatterSchema = z.object({
     .optional(),
   result: z.string().min(1).optional(),
   role: z.string().min(1).optional(),
+  timeline: z.string().min(1).optional(),
+  context: z.string().min(1).optional(),
+  aiDisclosure: z.string().min(1).optional(),
+  liveDemoUrl: liveDemoUrlSchema.optional(),
+  deepDiveSlugs: z.array(z.string().min(1)).optional(),
   client: z.string().min(1).optional(),
   industry: z.string().min(1).optional(),
   duration: z.string().min(1).optional(),

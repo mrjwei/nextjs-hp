@@ -164,6 +164,8 @@ function assertTags(value, absFilePath, requireTags) {
   return value;
 }
 
+const PROJECT_TIERS = ["flagship", "lab"];
+
 const WORK_TRACKS = [
   "transformation",
   "ai-engineering",
@@ -285,7 +287,15 @@ function buildIndexSectionForLang(sectionKey, config, lang, baseDir) {
     assertOptionalBoolean(meta.placeholder, "placeholder", absFilePath);
     assertOptionalBoolean(meta.lead, "lead", absFilePath);
     assertOptionalEnum(meta.track, "track", WORK_TRACKS, absFilePath);
+    assertOptionalEnum(meta.tier, "tier", PROJECT_TIERS, absFilePath);
     assertOptionalStringArray(meta.stack, "stack", absFilePath);
+    assertOptionalStringArray(meta.metricPills, "metricPills", absFilePath);
+    if (Array.isArray(meta.metricPills) && meta.metricPills.length > 3) {
+      throw new Error(
+        `Invalid frontmatter in ${path.relative(CWD, absFilePath)}: metricPills must have at most 3 items`
+      );
+    }
+    assertOptionalStringArray(meta.deepDiveSlugs, "deepDiveSlugs", absFilePath);
     if (meta.project != null && !(typeof meta.project === "string" && /^\S{1,12}$/.test(meta.project))) {
       throw new Error(
         `Invalid frontmatter in ${path.relative(CWD, absFilePath)}: project must be one word of at most 12 characters`
@@ -297,8 +307,28 @@ function buildIndexSectionForLang(sectionKey, config, lang, baseDir) {
       );
     }
     assertOptionalBoolean(meta.confidential, "confidential", absFilePath);
-    for (const field of ["result", "role", "client", "industry", "duration"]) {
+    for (const field of [
+      "result",
+      "role",
+      "client",
+      "industry",
+      "duration",
+      "heroImage",
+      "heroAlt",
+      "timeline",
+      "context",
+      "aiDisclosure",
+      "liveDemoUrl",
+    ]) {
       if (meta[field] != null) assertString(meta[field], field, absFilePath);
+    }
+    if (
+      typeof meta.liveDemoUrl === "string" &&
+      !(meta.liveDemoUrl.startsWith("/") || /^https?:\/\//i.test(meta.liveDemoUrl))
+    ) {
+      throw new Error(
+        `Invalid frontmatter in ${path.relative(CWD, absFilePath)}: liveDemoUrl must be a relative path starting with / or an http(s) URL`
+      );
     }
 
     return applySchedule({
@@ -325,11 +355,20 @@ function buildIndexSectionForLang(sectionKey, config, lang, baseDir) {
         lang,
         lead: typeof meta.lead === "boolean" ? meta.lead : undefined,
         track: typeof meta.track === "string" ? meta.track : undefined,
+        tier: typeof meta.tier === "string" ? meta.tier : undefined,
         draft: typeof meta.draft === "boolean" ? meta.draft : undefined,
         placeholder: typeof meta.placeholder === "boolean" ? meta.placeholder : undefined,
         project: typeof meta.project === "string" ? meta.project : undefined,
+        heroImage: typeof meta.heroImage === "string" ? meta.heroImage : undefined,
+        heroAlt: typeof meta.heroAlt === "string" ? meta.heroAlt : undefined,
         result: typeof meta.result === "string" ? meta.result : undefined,
         role: typeof meta.role === "string" ? meta.role : undefined,
+        timeline: typeof meta.timeline === "string" ? meta.timeline : undefined,
+        context: typeof meta.context === "string" ? meta.context : undefined,
+        metricPills: Array.isArray(meta.metricPills) ? meta.metricPills : undefined,
+        aiDisclosure: typeof meta.aiDisclosure === "string" ? meta.aiDisclosure : undefined,
+        liveDemoUrl: typeof meta.liveDemoUrl === "string" ? meta.liveDemoUrl : undefined,
+        deepDiveSlugs: Array.isArray(meta.deepDiveSlugs) ? meta.deepDiveSlugs : undefined,
         client: typeof meta.client === "string" ? meta.client : undefined,
         industry: typeof meta.industry === "string" ? meta.industry : undefined,
         duration: typeof meta.duration === "string" ? meta.duration : undefined,

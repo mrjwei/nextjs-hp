@@ -5,6 +5,8 @@ import { PrevNext } from "@/components/posts/prev-next"
 import { BackToTop } from "@/components/layout/back-to-top"
 import { WritingCard } from "@/components/posts/article-card"
 import { Tags } from "@/components/posts/tags"
+import { CaseStudyHeader, hasCaseStudyHeaderData } from "@/components/projects/case-study-header"
+import { CollapsibleDeepDive, type DeepDiveItem } from "@/components/projects/collapsible-deep-dive"
 import { ResultBlock } from "@/components/projects/result-block"
 import { ProjectBadge } from "@/components/projects/project-badge"
 import { ComingSoonBadge } from "@/components/posts/coming-soon-badge"
@@ -14,6 +16,7 @@ import {
   formatDate,
   getAllSortedWritings,
   getProjectHref,
+  getWritingHref,
   type TContentItem,
   type TContentMeta,
 } from "@/lib/content"
@@ -79,6 +82,24 @@ export function PostArticle({
     )
 
   const showBadges = (showProjectBadge && metadata.project) || metadata.placeholder
+  const useCaseStudyHeader = hasCaseStudyHeaderData(metadata)
+
+  const deepDiveSlugs = metadata.deepDiveSlugs ?? []
+  const bySlug = deepDiveSlugs.length
+    ? new Map(writings.map((w) => [w.slug, w]))
+    : null
+  const deepDives: DeepDiveItem[] = bySlug
+    ? deepDiveSlugs
+        .map((slug) => bySlug.get(slug))
+        .filter((w): w is TContentMeta => Boolean(w))
+        .map((w) => ({
+          slug: w.slug,
+          title: w.metadata.title,
+          summary: w.metadata.summary,
+          href: getWritingHref(w, lang),
+          placeholder: w.metadata.placeholder,
+        }))
+    : []
 
   return (
     <div className="w-full max-w-[1024px] mx-auto px-8 md:px-16 py-24">
@@ -113,8 +134,8 @@ export function PostArticle({
               datePublished: metadata.publishedAt,
               dateModified: metadata.updatedAt ?? metadata.publishedAt,
               description: metadata.summary,
-              image: metadata.image
-                ? `${baseUrl}${metadata.image}`
+              image: metadata.heroImage || metadata.image
+                ? `${baseUrl}${metadata.heroImage ?? metadata.image}`
                 : `${baseUrl}/og?title=${encodeURIComponent(metadata.title)}`,
               url: `${baseUrl}${canonicalPath}`,
               inLanguage: lang,
@@ -161,11 +182,19 @@ export function PostArticle({
           )}
         </div>
 
-        <ResultBlock metadata={metadata} lang={lang} />
+        {useCaseStudyHeader ? (
+          <CaseStudyHeader metadata={metadata} lang={lang} showTitle={false} />
+        ) : (
+          <ResultBlock metadata={metadata} lang={lang} />
+        )}
 
         <article className="prose">
           <CustomMDX source={writing.content} />
         </article>
+
+        {deepDives.length > 0 && (
+          <CollapsibleDeepDive items={deepDives} lang={lang} />
+        )}
 
         <div className="mt-8 flex flex-col md:flex-row md:justify-between items-center pt-8 border-t border-[var(--border-subtle)]">
           <Link

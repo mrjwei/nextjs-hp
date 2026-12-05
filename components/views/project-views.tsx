@@ -30,7 +30,7 @@ export function projectMetadata(lang: Lang, projectSlug: string) {
     title: dict.projects.pageTitle(project.id),
     description: project.lead?.metadata?.summary ?? "",
     pathname: localeHref(lang, `/projects/${project.slug}`),
-    image: project.lead?.metadata?.image,
+    image: project.lead?.metadata?.heroImage ?? project.lead?.metadata?.image,
     alternatePathname: hasOtherLang ? localeHref(other, `/projects/${project.slug}`) : undefined,
     alternateLang: hasOtherLang ? other : undefined,
   })
@@ -65,7 +65,7 @@ export function projectPostMetadata(lang: Lang, params: ProjectPostParams) {
   if (!found) return
 
   const { writing } = found
-  const { title, publishedAt: publishedTime, summary: description, image } = writing.metadata
+  const { title, publishedAt: publishedTime, summary: description, heroImage, image } = writing.metadata
   return buildStandardMetadata({
     title,
     description,
@@ -73,7 +73,7 @@ export function projectPostMetadata(lang: Lang, params: ProjectPostParams) {
     pathname: getWritingHref(writing, lang),
     type: "article",
     publishedTime,
-    image,
+    image: heroImage ?? image,
     // "Coming soon" placeholders are thin pages: keep them out of search results.
     noIndex: writing.metadata.placeholder,
   })
