@@ -1,6 +1,7 @@
 "use client"
 
 import clsx from "clsx"
+import Image from "next/image"
 import { Files } from "lucide-react"
 import { TrackedLink } from "@/components/layout/tracked-link"
 import { ProjectBadge } from "@/components/projects/project-badge"
@@ -38,9 +39,13 @@ export function WorkCard({
     summary = "",
     result,
     industry,
+    context,
     publishedAt,
     stack,
     project,
+    heroImage,
+    heroAlt,
+    metricPills,
   } = work.metadata ?? {}
   // getPostHref is getWritingHref's pure core: lib/content reads the fs, so
   // this client component can't import that one.
@@ -48,8 +53,9 @@ export function WorkCard({
   const showArticleCount = !!articleCount && articleCount > 1
   const parsedYear = publishedAt ? new Date(publishedAt).getFullYear() : Number.NaN
   const year = Number.isNaN(parsedYear) ? "" : String(parsedYear)
-  const eyebrow = [industry, year].filter(Boolean).join(" · ")
+  const eyebrow = [context ?? industry, year].filter(Boolean).join(" · ")
   const resultLine = result || summary
+  const pills = (metricPills ?? []).slice(0, 3)
 
   return (
     <div
@@ -73,8 +79,19 @@ export function WorkCard({
         eventName="work_card_click"
         eventParams={{ slug: work.slug, title }}
       >
+        {heroImage && (
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-t-[7px] border-b border-[var(--border-subtle)] bg-[var(--surface-sunken)]">
+            <Image
+              src={heroImage}
+              alt={heroAlt || title}
+              fill
+              sizes="(max-width: 768px) 100vw, (max-width: 1120px) 50vw, 520px"
+              className="object-cover transition-transform duration-300 ease-[var(--ease-out)] group-hover:scale-[1.02]"
+            />
+          </div>
+        )}
         <div className="flex flex-1 flex-col justify-between p-6">
-          <div className={clsx({ "pr-20": project })}>
+          <div className={clsx({ "pr-20": project && !heroImage })}>
             <span className="eyebrow">{eyebrow}</span>
             <h3 className="mt-2 mb-2 text-lg font-semibold leading-normal text-[var(--text-strong)] transition-colors group-hover:text-[var(--accent-text)]">
               {title}
@@ -82,6 +99,18 @@ export function WorkCard({
             <p className="mb-4 text-base leading-6 text-[var(--text-strong)]">
               {resultLine}
             </p>
+            {pills.length > 0 && (
+              <div className="mb-4 flex flex-wrap items-center gap-1.5">
+                {pills.map((pill) => (
+                  <span
+                    key={pill}
+                    className="rounded-full border border-[var(--accent-border)] bg-[var(--accent-subtle)] px-2.5 py-0.5 text-xs font-medium text-[var(--accent-text)]"
+                  >
+                    {pill}
+                  </span>
+                ))}
+              </div>
+            )}
           </div>
           {stack?.length || showArticleCount ? (
             <div className="flex items-end justify-between gap-3">

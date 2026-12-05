@@ -23,15 +23,15 @@ import { localeHref, type Lang } from "@/lib/i18n/config"
 export function HomeView({ lang }: { lang: Lang }) {
   const p = profile[lang]
   const writings = getAllSortedWritings(lang)
-  // Selected projects: the most recently active project first, so new work
-  // always shows, then pinned projects, then the rest by recency. Activity
-  // counts published posts only, and a project with nothing but "Coming soon"
-  // placeholders isn't shown.
+  // Selected projects: pinned flagships in priority order (ManualProof,
+  // FuelDelivery, UIUX/WAmazing, LingoBun — extensible to DEN), then the
+  // rest by recency. Activity counts published posts only, and a project with
+  // nothing but "Coming soon" placeholders isn't shown.
   const projects = pickHighlights(
     groupProjects(writings)
       .filter((project) => latestPublishedAt(project) !== undefined)
       .sort((a, b) => latestPublishedAt(b)! - latestPublishedAt(a)!),
-    { pinned: highlights.projects, keyOf: (project) => project.id, limit: 4, latest: 1 }
+    { pinned: highlights.projects, keyOf: (project) => project.id, limit: 4 }
   )
   // Selected writing: the 2 newest posts, so new writing always shows, then
   // pinned posts. Project posts belong to "Selected projects" above, and

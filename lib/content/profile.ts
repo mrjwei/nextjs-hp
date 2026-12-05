@@ -62,10 +62,10 @@ const features = {
 // with no match in a language (e.g. an untranslated post) is skipped there.
 export const highlights: { projects: string[]; posts: string[] } = {
   // Project IDs, as in a post's `project` frontmatter, e.g. "LingoBun".
-  // "UIUX" is the WAmazing booking-form case study: JA only by design (its
-  // audience is Japan), so check-parity's "no EN version" warning for it is
-  // expected. DEN and KOD go to the front when their case studies land.
-  projects: ["FuelDelivery", "UIUX", "AI+Sec", "LingoBun"],
+  // Unified EN/JA flagship order (extensible to "DEN" when its case study lands).
+  // "UIUX" is the WAmazing booking-form case study: JA only for now, so
+  // check-parity's "no EN version" warning for it is expected.
+  projects: ["ManualProof", "FuelDelivery", "UIUX", "LingoBun"],
   // Post slugs (the file name without .mdx), e.g. "ai-design-guidelines".
   posts: [
     "i-was-reinventing-git-in-figma",
