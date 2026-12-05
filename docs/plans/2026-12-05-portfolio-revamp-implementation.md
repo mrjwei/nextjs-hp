@@ -94,10 +94,10 @@ Run in **2 parallel Git worktrees** (Agent-Assisted mode):
 - [ ] Wire flagship content & images from `public/images/projects/` when supplied.
 
 #### Worktree 2B: `feat/step2-projects-two-tier-ia`
-- [ ] Refactor `/projects` and `/ja/projects` into 2 visual tiers:
+- [x] Refactor `/projects` and `/ja/projects` into 2 visual tiers:
   - **Tier 1 — Selected Work (`選出したプロジェクト`):** Large visual cards (16:10 thumbnail + metric pills) for `tier: 'flagship'` (`ManualProof`, `FuelDelivery`, `WAmazing`, `LingoBun`, future `DEN`).
   - **Tier 2 — Research, Systems & Labs (`リサーチ・システム・ラボ`):** Compact cards with scope badges for `tier: 'lab'` (`Design System Benchmarks`, `Redactionist`, `AI+Sec`, `AuStride`). Exclude retired projects (`Interlixir`, `Strobe`).
-- [ ] Keep dynamic category/track filtering accurate across both tiers with zero `0`-count pills.
+- [x] Keep dynamic category/track filtering accurate across both tiers with zero `0`-count pills.
 - **Verification (2A & 2B):** 1440px, 768px, 390px EN+JA screenshots; zero CLS or broken images; green `test:smoke` + build.
 
 ---
