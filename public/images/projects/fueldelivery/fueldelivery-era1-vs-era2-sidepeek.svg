@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 680" width="1280" height="680">
+  <!-- Light Canvas -->
+  <rect x="0" y="0" width="1280" height="680" fill="#FFFFFF" />
+
+  <!-- Title -->
+  <text x="48" y="48" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" fill="#0F172A">Era 1 vs. Era 2: Customer &amp; Sensor Side-Peek Evolution (Redrawn / Anonymised)</text>
+  <text x="48" y="74" font-family="system-ui, -apple-system, sans-serif" font-size="14" fill="#475569">How live-screen patching and dark-cockpit alert rules turned legacy panels into shippable, low-noise operational UI</text>
+
+  <!-- LEFT PANEL: ERA 1 -->
+  <rect x="48" y="102" width="564" height="534" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+  <rect x="72" y="124" width="112" height="26" rx="13" fill="#E2E8F0" />
+  <text x="128" y="141" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#334155">ERA 1 · BEFORE</text>
+  <text x="198" y="141" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#0F172A">Read-only fields &amp; noisy status badges</text>
+
+  <!-- Era 1 Block A: Customer Side-Peek -->
+  <rect x="72" y="170" width="516" height="202" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.25" />
+  <text x="92" y="198" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#64748B">CUSTOMER SIDE-PEEK (LIVE SCREEN BEFORE PATCH)</text>
+
+  <rect x="92" y="214" width="224" height="44" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <text x="104" y="232" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#64748B">Next Delivery Date</text>
+  <text x="104" y="249" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#475569">2024-11-12 (read-only)</text>
+
+  <rect x="332" y="214" width="236" height="44" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <text x="344" y="232" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#64748B">Delivery Interval</text>
+  <text x="344" y="249" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#475569">Fixed 14d (read-only)</text>
+
+  <rect x="92" y="274" width="476" height="78" rx="8" fill="#FEF2F2" stroke="#FECACA" stroke-width="1" />
+  <text x="108" y="298" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#991B1B">Friction in Era 1:</text>
+  <text x="108" y="318" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#7F1D1D">• No seasonal pattern or editable schedule inside the side-peek</text>
+  <text x="108" y="338" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#7F1D1D">• Full MUI revamp rejected by engineering (high regression risk)</text>
+
+  <!-- Era 1 Block B: Sensor Status -->
+  <rect x="72" y="392" width="516" height="220" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.25" />
+  <text x="92" y="420" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#64748B">SENSOR LIST &amp; DETAIL (EARLY 3-STATE MODEL)</text>
+
+  <!-- Noisy rows -->
+  <rect x="92" y="436" width="476" height="34" rx="6" fill="#F0FDF4" stroke="#BBF7D0" stroke-width="1" />
+  <text x="108" y="458" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#166534">Site C-088</text>
+  <rect x="240" y="443" width="88" height="20" rx="10" fill="#22C55E" />
+  <text x="284" y="457" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">正常 Healthy</text>
+  <text x="344" y="457" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#15803D">Green dot + tinted row</text>
+
+  <rect x="92" y="478" width="476" height="34" rx="6" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1" />
+  <text x="108" y="500" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#92400E">Site B-219</text>
+  <rect x="240" y="485" width="96" height="20" rx="10" fill="#FEF08A" stroke="#FACC15" stroke-width="1" />
+  <text x="288" y="499" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#EA580C">要確認 (low contrast)</text>
+  <text x="348" y="499" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#92400E">Orange text on yellow</text>
+
+  <rect x="92" y="520" width="476" height="34" rx="6" fill="#FEF2F2" stroke="#FECACA" stroke-width="1" />
+  <text x="108" y="542" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#991B1B">Site A-104</text>
+  <rect x="240" y="527" width="88" height="20" rx="10" fill="#EF4444" />
+  <text x="284" y="541" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">エラー Error</text>
+  <text x="344" y="541" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#991B1B">Doesn't state next action</text>
+
+  <text x="92" y="582" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#64748B">Result: Tens of thousands of green "正常" badges buried real faults.</text>
+
+  <!-- CENTER ARROW -->
+  <line x1="622" y1="368" x2="652" y2="368" stroke="#3B82F6" stroke-width="3" fill="none" />
+  <polygon points="650,360 666,368 650,376" fill="#3B82F6" />
+
+  <!-- RIGHT PANEL: ERA 2 -->
+  <rect x="668" y="102" width="564" height="534" rx="14" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5" />
+  <rect x="692" y="124" width="112" height="26" rx="13" fill="#2563EB" />
+  <text x="748" y="141" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">ERA 2 · AFTER</text>
+  <text x="818" y="141" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#0F172A">Shippable patches &amp; dark-cockpit alerts</text>
+
+  <!-- Era 2 Block A: Customer Side-Peek (Shipped) -->
+  <rect x="692" y="170" width="516" height="202" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.25" />
+  <text x="712" y="198" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#1D4ED8">CUSTOMER SIDE-PEEK (SHIPPED ON EXISTING PANEL)</text>
+
+  <!-- Seasonal pattern mini bar -->
+  <rect x="712" y="212" width="144" height="22" rx="4" fill="#3B82F6" />
+  <text x="784" y="227" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">Winter · 7d</text>
+  <rect x="862" y="212" width="174" height="22" rx="4" fill="#94A3B8" />
+  <text x="949" y="227" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">Off-Peak · 21d</text>
+  <rect x="1042" y="212" width="146" height="22" rx="4" fill="#3B82F6" />
+  <text x="1115" y="227" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">Winter · 7d</text>
+
+  <rect x="712" y="246" width="228" height="36" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1" />
+  <text x="724" y="269" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#0F172A">Editable Next Date + Calendar</text>
+  <rect x="952" y="246" width="236" height="36" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1" />
+  <text x="964" y="269" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#0F172A">Reused panel business logic</text>
+
+  <rect x="712" y="294" width="476" height="60" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1" />
+  <text x="728" y="317" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#1E40AF">Deliberate trade-off:</text>
+  <text x="728" y="337" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#1E3A8A">Chose existing side-peek over spacious modal so it could ship on time.</text>
+
+  <!-- Era 2 Block B: Sensor Side-Peek & Dark Cockpit -->
+  <rect x="692" y="392" width="516" height="220" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.25" />
+  <text x="712" y="420" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#1D4ED8">SENSOR LIST &amp; SIDE-PEEK (DARK COCKPIT + 2 TIERS)</text>
+
+  <!-- Healthy silent row -->
+  <rect x="712" y="436" width="476" height="34" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
+  <text x="728" y="458" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#0F172A">Site C-088</text>
+  <text x="860" y="457" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#94A3B8">(no label · pale grey icons)</text>
+  <circle cx="1116" cy="453" r="6" fill="#E2E8F0" />
+  <circle cx="1136" cy="453" r="6" fill="#E2E8F0" />
+  <circle cx="1156" cy="453" r="6" fill="#E2E8F0" />
+
+  <!-- Needs Checking row -->
+  <rect x="712" y="478" width="476" height="34" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
+  <rect x="712" y="478" width="5" height="34" rx="2" fill="#F59E0B" />
+  <text x="728" y="500" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#0F172A">Site B-219</text>
+  <rect x="860" y="485" width="96" height="20" rx="10" fill="#FEF3C7" stroke="#FCD34D" stroke-width="1" />
+  <text x="908" y="499" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#0F172A">要確認 Check</text>
+  <text x="968" y="499" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#475569">Dark navy text · check data</text>
+
+  <!-- Needs Action row -->
+  <rect x="712" y="520" width="476" height="34" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
+  <rect x="712" y="520" width="5" height="34" rx="2" fill="#DC2626" />
+  <text x="728" y="542" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Site A-104</text>
+  <rect x="860" y="527" width="96" height="20" rx="10" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="1" />
+  <text x="908" y="541" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#991B1B">要対応 Action</text>
+  <text x="968" y="541" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#991B1B">Act on device · tab count [3]</text>
+
+  <text x="712" y="582" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#1E40AF">Result: Colour only fires for real anomalies; alerts aggregate without layout shift.</text>
+</svg>

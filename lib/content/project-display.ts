@@ -9,26 +9,25 @@ export type ProjectDisplayMeta = {
 
 const PROJECT_DISPLAY_META: Record<string, ProjectDisplayMeta> = {
   ManualProof: {
-    thumbnail: "/ai-proofreading-for-technical-manuals/proofreader-pipeline-strip-my-work-undated.png",
+    thumbnail: "/images/projects/manualproof/hero.webp",
     thumbnailAlt: {
-      en: "AI proofreading pipeline overview for technical manuals",
-      ja: "技術マニュアル向けAI校正パイプラインの概要図",
+      en: "Recreated findings console showing fictional technical manual text with inline highlights on the left and finding cards with glossary reasons and suggested fixes on the right",
+      ja: "作例マニュアルの本文中で指摘箇所をハイライトし、右側のカードに用語集の補足理由と修正案を並べて表示する結果画面の再現図",
     },
     metricPills: {
-      en: ["5-week client build", "Human review gates", "3-part case study"],
-      ja: ["5週間のクライアント開発", "人の確認ゲート設計", "全3本の記録"],
+      en: ["12 → 0 stray-space FPs", "29 → 21 typo flags", "Zero silent auto-dismissal"],
+      ja: ["スペース誤検出 12→0件", "誤字指摘 29→21件", "自動非表示なし(人が判断)"],
     },
   },
   FuelDelivery: {
-    thumbnail:
-      "/from-design-assets-to-design-intent-building-a-shared-design-language-as-a-team-of-one/after_implemented.png",
+    thumbnail: "/images/projects/fueldelivery/hero.webp",
     thumbnailAlt: {
-      en: "FuelDelivery implemented interface built with the new design system",
-      ja: "新しいデザインシステムで実装されたFuelDeliveryの画面",
+      en: "Anonymised FuelDelivery workspace showing the dark-cockpit tank sensor list, docked customer and alert side-peek panel, and underlying DTCG and shadcn/ui v2 design infrastructure",
+      ja: "匿名化したFuelDeliveryの画面。ダークコックピット型のセンサー一覧、顧客・アラート用サイドピークパネル、そして背後にあるDTCGトークンとshadcn/ui v2のデザイン基盤",
     },
     metricPills: {
-      en: ["~80 staff digitized", "First design system", "3-part case study"],
-      ja: ["約80名規模の業務DX", "初のデザインシステム", "全3本の記録"],
+      en: ["0 → v2 shadcn/ui system", "14 weekly AI-ops cycles", "3-part case study"],
+      ja: ["0→v2 shadcn/ui基盤", "14週のAIデザインOps", "全3本の記録"],
     },
   },
   UIUX: {
