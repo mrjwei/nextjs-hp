@@ -4,7 +4,6 @@ slug: "making-a-small-model-use-tools-and-the-15-second-url"
 publishedAt: "2026-11-15"
 summary: "Strobe Assistant runs on Gemma 3 12B, which has no native tool calling on Bedrock. What prompt-based tool calling cost, how a reply showing one photo went from 15.4 s to 2.0 s once the model stopped retyping URLs, why image bytes never pass through the model, and how the agent recovers when its tool server dies."
 tags: ["llm", "agents", "aws", "qut"]
-project: "Strobe"
 partOf: "strobe-assistant"
 partOfTitle: "Strobe Assistant"
 partNumber: 2
@@ -20,13 +19,13 @@ partNumber: 2
 
 The reply that changed how I built Strobe Assistant took 15.4 seconds to show me one photo. The search behind it had taken about half a second. The rest of the time went on the model typing out a URL, one token at a time.
 
-Strobe Assistant is a chat agent over a user's own photo library (the [project overview](/projects/strobe/strobe-assistant-extending-strobe-with-an-ai-agent) has the whole system). Its model is Gemma 3 12B on Amazon Bedrock. That wasn't really my choice: it was the chat and vision model enabled for the course account. This post is about what changes when the model is small and has no native tool calling, and about the work that ended up happening *around* the model rather than in it.
+Strobe Assistant is a chat agent over a user's own photo library (the project overview has the whole system). Its model is Gemma 3 12B on Amazon Bedrock. That wasn't really my choice: it was the chat and vision model enabled for the course account. This post is about what changes when the model is small and has no native tool calling, and about the work that ended up happening *around* the model rather than in it.
 
 ## The model that wrote its tool calls as text
 
 Gemma 3 on Bedrock accepts a `toolConfig`, but it never returns a `toolUse` block. Instead, it writes something that looks like a tool call into its reply text, a fenced `tool_code` block, and stops. The agent loop saw an ordinary `end_turn`, so no tool ran, and in the next message the model happily described photos it had never retrieved.
 
-The fix was to do by hand what native tool calling does for you: put the tool catalogue and a calling protocol in the system prompt, parse the call out of the reply, run it, and feed the result back as text. I've written up how tool calling works, and this prompt-based version of it, in [LLMs Can't Run Code](/posts/ai-agent/llms-cant-run-code-how-tool-calling-actually-works), so I won't repeat it here. What that post doesn't cover is what it cost:
+The fix was to do by hand what native tool calling does for you: put the tool catalogue and a calling protocol in the system prompt, parse the call out of the reply, run it, and feed the result back as text. I've written up how tool calling works, and this prompt-based version of it, in LLMs Can't Run Code, so I won't repeat it here. What that post doesn't cover is what it cost:
 
 - **About 600 extra input tokens on every model call**, for the catalogue and the protocol.
 - **One tool call per reply.** Tools run one after another, and a reply that calls a tool *and* starts answering is cut at the call, because the stream filter hides everything from the opening fence onwards.

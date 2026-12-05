@@ -1,6 +1,65 @@
+// Step 0 content pruning (2026-12-05): 21 posts retired (Interlixir, Strobe
+// AWS/Cognito, ML Lab 101, superseded notes) plus the Interlixir and Strobe
+// project pages. Three Strobe RAG/eval notes stay as standalone /posts/<slug>.
+const retiredPostSlugs =
+  "my-lambda-couldnt-reach-the-cache-so-i-moved-the-api-into-a-container|strobe-assistant-extending-strobe-with-an-ai-agent|migrating-a-traditional-monolithic-backend-to-a-cloud-native-serverless-microservices-architecture|strobe-assistant-part-1-aws-target-groups-and-application-load-balancer-alb|strobe-assistant-part-2-how-aws-ecs-glues-tasks-albs-target-groups-etc-together|strobe-assistant-part-3-acp-mcp-pipeline|four-things-called-username-an-email-vs-username-login-bug-in-amazon-cognito|sign-in-once-verify-anywhere-how-cognito-tokens-work|own-the-buffer-18-dead-lettered-photos|cnn-kernels-and-convolution|cnn-receptive-fields|regularisation|understanding-the-roc-curve|autoencoders-from-the-inside-out|from-points-to-clouds-how-vaes-learn-to-generate|ask-match-blend-the-simple-idea-behind-transformer-attention|from-keeping-up-to-enjoying-it-how-ai-changed-the-way-i-study-machine-learning|show-dont-tell-getting-claude-to-write-the-prompt-recraft-needed|ai-productivity-gains-not-evenly-shared|llms-cant-run-code-how-tool-calling-actually-works";
+const retiredStitchSlug = "lost-in-translation-lost-in-context-my-first-try-at-google-stitch";
+const retainedStrobeSlugs =
+  "measuring-retrieval-honestly-with-n-25|when-the-rag-corpus-is-user-generated|making-a-small-model-use-tools-and-the-15-second-url";
+const retiredSeries = "ai-and-design|ai-agent|ml-lab|cnn|autoencoders|transformers|ml-metrics|reflection|workflows|AWS|strobe-assistant";
+
+function pruningRedirects() {
+  const out = [];
+  for (const [prefix, posts] of [
+    ["", "/posts"],
+    ["/ja", "/ja/posts"],
+  ]) {
+    out.push(
+      {
+        source: `${prefix}/projects/strobe/:slug(${retainedStrobeSlugs})`,
+        destination: `${posts}/:slug`,
+        permanent: true,
+      },
+      {
+        source: `${prefix}/projects/strobe/:slug*`,
+        destination: posts,
+        permanent: true,
+      },
+      {
+        source: `${prefix}/projects/interlixir/:slug*`,
+        destination: posts,
+        permanent: true,
+      },
+      {
+        source: `${prefix}/posts/:folder(${retiredSeries})/:slug(${retiredStitchSlug})`,
+        destination: `${posts}/ai-and-design/one-spec-two-tools-claude-design-vs-google-stitch-on-a-real-project`,
+        permanent: true,
+      },
+      {
+        source: `${prefix}/posts/:slug(${retiredStitchSlug})`,
+        destination: `${posts}/ai-and-design/one-spec-two-tools-claude-design-vs-google-stitch-on-a-real-project`,
+        permanent: true,
+      },
+      {
+        source: `${prefix}/posts/:folder(${retiredSeries})/:slug(${retiredPostSlugs})`,
+        destination: posts,
+        permanent: true,
+      },
+      {
+        source: `${prefix}/posts/:slug(${retiredPostSlugs})`,
+        destination: posts,
+        permanent: true,
+      }
+    );
+  }
+  return out;
+}
+
+
 module.exports = {
   async redirects() {
     return [
+      ...pruningRedirects(),
       {
         source: "/:path*",
         has: [
@@ -174,17 +233,17 @@ module.exports = {
       // left the Strobe project as standalone background notes at /posts/<slug>.
       {
         source: "/posts/strobe-assistant-part-4-how-cognito-and-auth-fit-in",
-        destination: "/projects/strobe/when-the-rag-corpus-is-user-generated",
+        destination: "/posts/when-the-rag-corpus-is-user-generated",
         permanent: true,
       },
       {
         source: "/posts/:slug(strobe-assistant-part-5-embeddings-for-posts-moments-and-search|strobe-assistant-part-7-dual-index-rrf-and-mrr)",
-        destination: "/projects/strobe/measuring-retrieval-honestly-with-n-25",
+        destination: "/posts/measuring-retrieval-honestly-with-n-25",
         permanent: true,
       },
       {
         source: "/posts/strobe-assistant-part-6-why-ingestion-goes-through-sqs",
-        destination: "/projects/strobe/own-the-buffer-18-dead-lettered-photos",
+        destination: "/posts",
         permanent: true,
       },
       {
@@ -194,17 +253,17 @@ module.exports = {
       },
       {
         source: "/projects/strobe/strobe-assistant-part-4-how-cognito-and-auth-fit-in",
-        destination: "/projects/strobe/when-the-rag-corpus-is-user-generated",
+        destination: "/posts/when-the-rag-corpus-is-user-generated",
         permanent: true,
       },
       {
         source: "/projects/strobe/:slug(strobe-assistant-part-5-embeddings-for-posts-moments-and-search|strobe-assistant-part-7-dual-index-rrf-and-mrr)",
-        destination: "/projects/strobe/measuring-retrieval-honestly-with-n-25",
+        destination: "/posts/measuring-retrieval-honestly-with-n-25",
         permanent: true,
       },
       {
         source: "/projects/strobe/strobe-assistant-part-6-why-ingestion-goes-through-sqs",
-        destination: "/projects/strobe/own-the-buffer-18-dead-lettered-photos",
+        destination: "/posts",
         permanent: true,
       },
       {
@@ -214,22 +273,22 @@ module.exports = {
       },
       {
         source: "/projects/strobe/:slug(strobe-assistant-part-1-aws-target-groups-and-application-load-balancer-alb|strobe-assistant-part-2-how-aws-ecs-glues-tasks-albs-target-groups-etc-together|strobe-assistant-part-3-acp-mcp-pipeline|sign-in-once-verify-anywhere-how-cognito-tokens-work)",
-        destination: "/posts/:slug",
+        destination: "/posts",
         permanent: true,
       },
       {
         source: "/ja/posts/strobe-assistant-part-4-how-cognito-and-auth-fit-in",
-        destination: "/ja/projects/strobe/when-the-rag-corpus-is-user-generated",
+        destination: "/ja/posts/when-the-rag-corpus-is-user-generated",
         permanent: true,
       },
       {
         source: "/ja/posts/:slug(strobe-assistant-part-5-embeddings-for-posts-moments-and-search|strobe-assistant-part-7-dual-index-rrf-and-mrr)",
-        destination: "/ja/projects/strobe/measuring-retrieval-honestly-with-n-25",
+        destination: "/ja/posts/measuring-retrieval-honestly-with-n-25",
         permanent: true,
       },
       {
         source: "/ja/posts/strobe-assistant-part-6-why-ingestion-goes-through-sqs",
-        destination: "/ja/projects/strobe/own-the-buffer-18-dead-lettered-photos",
+        destination: "/ja/posts",
         permanent: true,
       },
       {
@@ -239,17 +298,17 @@ module.exports = {
       },
       {
         source: "/ja/projects/strobe/strobe-assistant-part-4-how-cognito-and-auth-fit-in",
-        destination: "/ja/projects/strobe/when-the-rag-corpus-is-user-generated",
+        destination: "/ja/posts/when-the-rag-corpus-is-user-generated",
         permanent: true,
       },
       {
         source: "/ja/projects/strobe/:slug(strobe-assistant-part-5-embeddings-for-posts-moments-and-search|strobe-assistant-part-7-dual-index-rrf-and-mrr)",
-        destination: "/ja/projects/strobe/measuring-retrieval-honestly-with-n-25",
+        destination: "/ja/posts/measuring-retrieval-honestly-with-n-25",
         permanent: true,
       },
       {
         source: "/ja/projects/strobe/strobe-assistant-part-6-why-ingestion-goes-through-sqs",
-        destination: "/ja/projects/strobe/own-the-buffer-18-dead-lettered-photos",
+        destination: "/ja/posts",
         permanent: true,
       },
       {
@@ -259,7 +318,7 @@ module.exports = {
       },
       {
         source: "/ja/projects/strobe/:slug(strobe-assistant-part-1-aws-target-groups-and-application-load-balancer-alb|strobe-assistant-part-2-how-aws-ecs-glues-tasks-albs-target-groups-etc-together|strobe-assistant-part-3-acp-mcp-pipeline|sign-in-once-verify-anywhere-how-cognito-tokens-work)",
-        destination: "/ja/posts/:slug",
+        destination: "/ja/posts",
         permanent: true,
       },
       // Retired posts (2026-11-18 audit): beginner-level explainers, thin
@@ -339,7 +398,7 @@ module.exports = {
       },
       {
         source: "/posts/AWS",
-        destination: "/projects/strobe",
+        destination: "/posts",
         permanent: true,
       },
       {
@@ -369,7 +428,7 @@ module.exports = {
       },
       {
         source: "/ja/posts/AWS",
-        destination: "/ja/projects/strobe",
+        destination: "/ja/posts",
         permanent: true,
       },
       // Misspelt slugs fixed (2026-10-15): understaning-jwts-* became

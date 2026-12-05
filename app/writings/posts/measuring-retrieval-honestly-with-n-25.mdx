@@ -4,7 +4,6 @@ slug: "measuring-retrieval-honestly-with-n-25"
 publishedAt: "2026-11-12"
 summary: "My retrieval evaluation's headline result was a loss: fusing two indexes scored an MRR of 0.89 against 0.92 for one. How I compared designs with paired bootstrap intervals, why the loss turned out to be a labelling artefact, what reciprocal rank fusion was actually doing, and what 25 questions can and can't tell you."
 tags: ["evals", "ai", "aws", "qut"]
-project: "Strobe"
 partOf: "strobe-assistant"
 partOfTitle: "Strobe Assistant"
 partNumber: 3
@@ -20,7 +19,7 @@ partNumber: 3
 
 The headline number from my retrieval evaluation was a loss. Searching two indexes and fusing the results, the design I'd argued for, scored a mean reciprocal rank (MRR) of 0.89. The image index on its own scored 0.92, and the paired confidence interval said the gap wasn't noise.
 
-This post is about what that number turned out to mean, what else the evaluation showed, and how far 25 questions can be trusted. It's part of the Strobe Assistant project, a chat agent over a user's own photos and posts; the [project overview](/projects/strobe/strobe-assistant-extending-strobe-with-an-ai-agent) has the whole system.
+This post is about what that number turned out to mean, what else the evaluation showed, and how far 25 questions can be trusted. It's part of the Strobe Assistant project, a chat agent over a user's own photos and posts; the project overview has the whole system.
 
 ## Why two indexes
 
