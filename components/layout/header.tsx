@@ -93,6 +93,7 @@ export function Header() {
               <div className="mt-4 pt-4 border-t border-[var(--border-subtle)] flex items-center gap-2 px-3 text-sm font-medium">
                 <Link
                   href={toggleLangPath(pathName, "en")}
+                  prefetch={false}
                   onClick={() => setIsMenuOpen(false)}
                   className={
                     lang === "en" ? "text-[var(--text-strong)]" : "text-[var(--text-subtle)]"
@@ -103,6 +104,7 @@ export function Header() {
                 <span className="text-[var(--text-subtle)]">/</span>
                 <Link
                   href={toggleLangPath(pathName, "ja")}
+                  prefetch={false}
                   onClick={() => setIsMenuOpen(false)}
                   className={
                     lang === "ja" ? "text-[var(--text-strong)]" : "text-[var(--text-subtle)]"
@@ -159,6 +161,7 @@ export function Header() {
           >
             <Link
               href={toggleLangPath(pathName, "en")}
+              prefetch={false}
               aria-current={lang === "en" ? "true" : undefined}
               className={
                 lang === "en"
@@ -170,6 +173,7 @@ export function Header() {
             </Link>
             <Link
               href={toggleLangPath(pathName, "ja")}
+              prefetch={false}
               aria-current={lang === "ja" ? "true" : undefined}
               className={
                 lang === "ja"

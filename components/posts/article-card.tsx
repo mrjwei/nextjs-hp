@@ -38,9 +38,12 @@ export function WritingCard({
   // Where the card links instead of the post's canonical URL.
   href?: string
 }) {
-  const t = copy[lang]
+  const t = copy[lang] ?? copy.en
+  const metadata = article?.metadata ?? {}
+  const summary: string = metadata.summary ?? ""
+  const tags: string[] = Array.isArray(metadata.tags) ? metadata.tags : []
   const project: string | undefined = showProjectBadge
-    ? article?.metadata?.project
+    ? metadata.project
     : undefined
 
   const prefix = localePrefix(lang)
@@ -48,7 +51,7 @@ export function WritingCard({
   const href =
     hrefOverride ??
     (path === "writings"
-      ? getPostHref({ slug: article.slug, ...article?.metadata }, lang)
+      ? getPostHref({ slug: article.slug, ...metadata }, lang)
       : `${prefix}/${path}/${article.slug}`)
 
   return (
@@ -75,30 +78,30 @@ export function WritingCard({
         <div className="p-6 pb-4 flex flex-col justify-between">
           <div>
             <div className="mb-4">
-              {article.metadata.placeholder && (
+              {metadata.placeholder && (
                 <ComingSoonBadge lang={lang} className="mb-3" />
               )}
               <h3
                 className={clsx(
                   "text-lg leading-normal font-semibold mb-2 text-[var(--text-strong)] transition-colors group-hover:text-[var(--accent-text)]",
                   {
-                    "break-all": article.metadata.shouldBreakWord,
+                    "break-all": metadata.shouldBreakWord,
                     "pr-20": project,
                   }
                 )}
               >
-                {article.metadata.title}
+                {metadata.title}
               </h3>
               <p className="text-[var(--text-muted)] text-base leading-6 mb-4">
-                {article.metadata.summary.length > 100
-                  ? article.metadata.summary.slice(0, 100) + "..."
-                  : article.metadata.summary}
+                {summary.length > 100
+                  ? summary.slice(0, 100) + "..."
+                  : summary}
               </p>
             </div>
           </div>
-          {!article.metadata.placeholder && (
+          {!metadata.placeholder && metadata.publishedAt && (
             <small className="text-[var(--text-subtle)] text-sm">
-              {t.published} {formatDate(article.metadata.publishedAt, lang)}
+              {t.published} {formatDate(metadata.publishedAt, lang)}
             </small>
           )}
         </div>
@@ -106,7 +109,7 @@ export function WritingCard({
 
       <div className="px-6 pb-6">
         <Tags
-          tags={article.metadata.tags}
+          tags={tags}
           hrefForTag={
             path === "writings"
               ? (tag) => {

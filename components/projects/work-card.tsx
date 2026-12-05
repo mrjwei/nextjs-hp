@@ -6,7 +6,7 @@ import { TrackedLink } from "@/components/layout/tracked-link"
 import { ProjectBadge } from "@/components/projects/project-badge"
 import { Badge } from "@/components/ui/badge"
 import type { TContentMeta } from "@/lib/content"
-import { getPostHref, getProjectHref } from "@/lib/content/project-href"
+import { getPostHref } from "@/lib/content/project-href"
 import type { Lang } from "@/lib/i18n/config"
 
 const articleCountLabel: Record<Lang, (n: number) => string> = {
@@ -33,14 +33,22 @@ export function WorkCard({
     [key: `data-${string}`]: string | undefined
   }
 }) {
-  const { title, summary, result, industry, publishedAt, stack, project } =
-    work.metadata
+  const {
+    title = "",
+    summary = "",
+    result,
+    industry,
+    publishedAt,
+    stack,
+    project,
+  } = work.metadata ?? {}
   // getPostHref is getWritingHref's pure core: lib/content reads the fs, so
   // this client component can't import that one.
   const href = hrefOverride ?? getPostHref({ slug: work.slug, ...work.metadata }, lang)
   const showArticleCount = !!articleCount && articleCount > 1
-  const year = new Date(publishedAt).getFullYear()
-  const eyebrow = industry ? `${industry} · ${year}` : `${year}`
+  const parsedYear = publishedAt ? new Date(publishedAt).getFullYear() : Number.NaN
+  const year = Number.isNaN(parsedYear) ? "" : String(parsedYear)
+  const eyebrow = [industry, year].filter(Boolean).join(" · ")
   const resultLine = result || summary
 
   return (
@@ -55,7 +63,7 @@ export function WorkCard({
       {project && (
         <ProjectBadge
           project={project}
-          href={getProjectHref(project, lang)}
+          href={href}
           className="absolute top-3 -right-1 z-10 shadow-sm"
         />
       )}

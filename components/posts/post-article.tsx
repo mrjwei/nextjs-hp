@@ -57,9 +57,10 @@ export function PostArticle({
   showProjectBadge?: boolean
   headerSpacing?: "mb-4" | "mb-6"
 }) {
-  const t = dictionaries[lang]
+  const t = dictionaries[lang] ?? dictionaries.en
   const writings = getAllSortedWritings(lang)
   const { metadata } = writing
+  const tags = Array.isArray(metadata?.tags) ? metadata.tags : []
 
   const seriesParts = metadata.partOf
     ? writings
@@ -69,10 +70,10 @@ export function PostArticle({
   const partIndex = seriesParts.findIndex((w) => w.slug === writing.slug)
   const itemIndex = prevNext.items.findIndex((w) => w.slug === writing.slug)
 
-  const writingTagSet = new Set(metadata.tags)
+  const writingTagSet = new Set(tags)
   const similarWritings = writings
     .filter((w) => w.slug !== writing.slug && !w.metadata.placeholder)
-    .filter((w) => w.metadata.tags.some((tag) => writingTagSet.has(tag)))
+    .filter((w) => Array.isArray(w.metadata?.tags) && w.metadata.tags.some((tag) => writingTagSet.has(tag)))
     .sort((a, b) =>
       new Date(a.metadata.publishedAt) > new Date(b.metadata.publishedAt) ? -1 : 1
     )
@@ -145,7 +146,7 @@ export function PostArticle({
           />
         )}
         <Tags
-          tags={metadata.tags}
+          tags={tags}
           className="mb-4"
           hrefForTag={(tag) => `${localeHref(lang, "/posts")}?tags=${encodeURIComponent(tag)}`}
         />

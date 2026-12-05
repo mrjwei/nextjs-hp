@@ -63,14 +63,14 @@ Start **Step 0** and **Step 1** immediately; only the items marked **Needs input
 - **Branch:** `fix/step1-triage-and-i18n-parity` (branched from `main` after Step 0 merges)
 - **Mode:** Review-Driven (1A), Agent-Assisted (1B)
 - **Tasks (1A — Defects & i18n parity):**
-  - [ ] Start dev server and reproduce client-side exceptions on `/projects/austride` and `/ja/projects/ai-sec`; capture console stack traces and patch project/post routes defensively so missing optional metadata/locale fields never crash.
-  - [ ] Fix `/ja/projects` and `/projects` filter counts so "All / すべて" and category counts compute dynamically from the rendered dataset; fix single-post project card vs. badge URL mismatches (`Redactionist`, `UIUX`) to use `getPostHref`.
-  - [ ] Hide `count === 0` tag pills on series pages (`/posts/ai-and-design`, `/posts/ml-lab`, `/posts/ai-agent`, `/posts/design-in-git`, and shared tag-filter component).
-  - [ ] Replace stale "cryptography" copy in `/posts` subtitle with `"AI interaction design, Design in Git, human-in-the-loop systems, and AI evaluation notes"` (and matching JA copy in `lib/i18n/dictionaries.ts`).
-  - [ ] Standardize DEN Inc. staff count across `/`, `/ja`, `/about`, and `/ja/about` using confirmed `DEN_STAFF_COUNT`.
+  - [x] Start dev server and reproduce client-side exceptions on `/projects/austride` and `/ja/projects/ai-sec`; capture console stack traces and patch project/post routes defensively so missing optional metadata/locale fields never crash.
+  - [x] Fix `/ja/projects` and `/projects` filter counts so "All / すべて" and category counts compute dynamically from the rendered dataset; fix single-post project card vs. badge URL mismatches (`Redactionist`, `UIUX`) to use `getPostHref`.
+  - [x] Hide `count === 0` tag pills on series pages (`/posts/ai-and-design`, `/posts/ml-lab`, `/posts/ai-agent`, `/posts/design-in-git`, and shared tag-filter component).
+  - [x] Replace stale "cryptography" copy in `/posts` subtitle with `"AI interaction design, Design in Git, human-in-the-loop systems, and AI evaluation notes"` (and matching JA copy in `lib/i18n/dictionaries.ts`).
+  - [x] Standardize DEN Inc. staff count across `/`, `/ja`, `/about`, and `/ja/about` using confirmed `DEN_STAFF_COUNT`.
 - **Tasks (1B — Automated smoke tests):**
-  - [ ] Add `tests/routes-smoke.spec.ts` (Playwright or existing test runner) discovering all active EN & JA `/projects/*` and `/posts/*` routes, asserting HTTP 200, zero uncaught console/hydration errors, zero `0`-count filter pills, accurate "All / すべて" count, and EN/JA flagship parity.
-  - [ ] Add `npm run test:smoke` to `package.json` and verify green run.
+  - [x] Add `tests/routes-smoke.spec.ts` (Playwright or existing test runner) discovering all active EN & JA `/projects/*` and `/posts/*` routes, asserting HTTP 200, zero uncaught console/hydration errors, zero `0`-count filter pills, accurate "All / すべて" count, and EN/JA flagship parity.
+  - [x] Add `npm run test:smoke` to `package.json` and verify green run.
 - **Verification:** Zero console/hydration errors; 1440px + 390px screenshots of fixed routes; category-filter recording on `/projects` and `/ja/projects`; green `test:smoke` + build.
 
 ---

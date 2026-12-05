@@ -25,11 +25,12 @@ export function projectMetadata(lang: Lang, projectSlug: string) {
 
   const other = otherLang(lang)
   const hasOtherLang = !!getProject(other, projectSlug)
+  const dict = dictionaries[lang] ?? dictionaries.en
   return buildStandardMetadata({
-    title: dictionaries[lang].projects.pageTitle(project.id),
-    description: project.lead.metadata.summary,
+    title: dict.projects.pageTitle(project.id),
+    description: project.lead?.metadata?.summary ?? "",
     pathname: localeHref(lang, `/projects/${project.slug}`),
-    image: project.lead.metadata.image,
+    image: project.lead?.metadata?.image,
     alternatePathname: hasOtherLang ? localeHref(other, `/projects/${project.slug}`) : undefined,
     alternateLang: hasOtherLang ? other : undefined,
   })

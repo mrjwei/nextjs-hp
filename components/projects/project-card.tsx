@@ -19,7 +19,7 @@ export function ProjectCard({
       lang={lang}
       href={hasProjectPage(project) ? getProjectHref(project.id, lang) : undefined}
       articleCount={count}
-      wrapperProps={{ "data-work-track": project.track }}
+      wrapperProps={{ "data-work-track": project.track ?? "" }}
     />
   )
 }
