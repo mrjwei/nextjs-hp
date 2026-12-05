@@ -79,18 +79,18 @@ Start **Step 0** and **Step 1** immediately; only the items marked **Needs input
 Run in **2 parallel Git worktrees** (Agent-Assisted mode):
 
 #### Worktree 2A: `feat/step2-master-case-studies`
-- [ ] Extend frontmatter schema (backward-compatible in `lib/content/index.ts` and `scripts/generate-content-index.mjs`):
+- [x] Extend frontmatter schema (backward-compatible in `lib/content/index.ts` and `scripts/generate-content-index.mjs`):
   - `tier?: 'flagship' | 'lab'`
   - `heroImage?: string`, `heroAlt?: string`
   - `role?: string`, `timeline?: string`, `context?: string`
   - `metricPills?: string[]` (max 3)
   - `aiDisclosure?: string`, `liveDemoUrl?: string`, `deepDiveSlugs?: string[]`
-- [ ] Build 3 components in `components/projects/` matching existing tokens:
+- [x] Build 3 components in `components/projects/` matching existing tokens:
   - `CaseStudyHeader`: above-the-fold snapshot (Title, Thesis, Role/Timeline/Context grid, Metric Pills, optional Live Demo button, 1-line AI disclosure, 16:10 Hero `next/image`).
   - `DecisionBlock`: Decision Title, Situation, Options Rejected, Rationale, Consequence, optional annotated visual / before-after slot.
   - `CollapsibleDeepDive`: accessible accordion at the bottom of `/projects/[slug]` for `deepDiveSlugs`.
-- [ ] Upgrade Home (`/` & `/ja`) Selected Projects and `/projects` flagship cards with 16:10 `next/image` thumbnails (`sizes` + aspect-ratio lock, zero CLS) and up to 3 metric pills.
-- [ ] Unify EN and JA Home Selected Projects in `lib/content/profile.ts`: `ManualProof`, `FuelDelivery`, `WAmazing` (`UIUX`), `LingoBun` (extensible to `DEN`).
+- [x] Upgrade Home (`/` & `/ja`) Selected Projects and `/projects` flagship cards with 16:10 `next/image` thumbnails (`sizes` + aspect-ratio lock, zero CLS) and up to 3 metric pills.
+- [x] Unify EN and JA Home Selected Projects in `lib/content/profile.ts`: `ManualProof`, `FuelDelivery`, `WAmazing` (`UIUX`), `LingoBun` (extensible to `DEN`).
 - [ ] Wire flagship content & images from `public/images/projects/` when supplied.
 
 #### Worktree 2B: `feat/step2-projects-two-tier-ia`

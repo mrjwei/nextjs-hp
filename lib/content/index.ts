@@ -14,6 +14,8 @@ import { trackOrder } from "@/lib/content/profile"
 
 export type Lang = ContentLang
 
+export type ProjectTier = "flagship" | "lab"
+
 export type WorkTrack =
   | "transformation"
   | "ai-engineering"
@@ -54,8 +56,17 @@ export type TMetadata = {
   // project: listed on /projects and badged on every card.
   project?: string
   // Case-study fields (all optional).
+  tier?: ProjectTier
+  heroImage?: string
+  heroAlt?: string
   result?: string
   role?: string
+  timeline?: string
+  context?: string
+  metricPills?: string[]
+  aiDisclosure?: string
+  liveDemoUrl?: string
+  deepDiveSlugs?: string[]
   client?: string
   industry?: string
   duration?: string
@@ -114,6 +125,15 @@ const dateSchema = z
     message: "Invalid date string",
   })
 
+const projectTierSchema = z.enum(["flagship", "lab"])
+
+const liveDemoUrlSchema = z
+  .string()
+  .min(1)
+  .refine((value) => value.startsWith("/") || /^https?:\/\//i.test(value), {
+    message: "liveDemoUrl must be a relative path starting with / or an http(s) URL",
+  })
+
 const workTrackSchema = z.enum([
   "transformation",
   "ai-engineering",
@@ -145,8 +165,17 @@ const baseFrontmatterSchema = z.object({
     .string()
     .regex(/^\S{1,12}$/, "project must be one word of at most 12 characters")
     .optional(),
+  tier: projectTierSchema.optional(),
+  heroImage: z.string().min(1).optional(),
+  heroAlt: z.string().min(1).optional(),
   result: z.string().min(1).optional(),
   role: z.string().min(1).optional(),
+  timeline: z.string().min(1).optional(),
+  context: z.string().min(1).optional(),
+  metricPills: z.array(z.string().min(1)).max(3).optional(),
+  aiDisclosure: z.string().min(1).optional(),
+  liveDemoUrl: liveDemoUrlSchema.optional(),
+  deepDiveSlugs: z.array(z.string().min(1)).optional(),
   client: z.string().min(1).optional(),
   industry: z.string().min(1).optional(),
   duration: z.string().min(1).optional(),
@@ -450,6 +479,7 @@ export type TProject = {
   // Every post sharing the project ID: the lead first, then newest first.
   items: TContentMeta[]
   track?: WorkTrack
+  tier?: ProjectTier
 }
 
 // Groups project posts by their `project` ID, one entry per project, newest
@@ -472,6 +502,7 @@ export function groupProjects(items: TContentMeta[]): TProject[] {
       lead,
       items: [lead, ...posts.filter((p) => p !== lead)],
       track: posts.find((p) => p.metadata.track)?.metadata.track,
+      tier: lead.metadata.tier ?? posts.find((p) => p.metadata.tier)?.metadata.tier,
     }
   })
 }

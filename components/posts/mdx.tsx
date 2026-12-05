@@ -6,6 +6,8 @@ import React from "react"
 import remarkMath from "remark-math";
 import remarkGfm from "remark-gfm";
 import rehypeKatex from "rehype-katex";
+import { CaseStudyHeader } from "@/components/projects/case-study-header"
+import { DecisionBlock } from "@/components/projects/decision-block"
 
 function Table({ data }) {
   let headers = data.headers.map((header, index) => (
@@ -111,6 +113,8 @@ let components = {
   a: CustomLink,
   code: Code,
   Table,
+  CaseStudyHeader,
+  DecisionBlock,
 }
 
 export function CustomMDX(props) {
