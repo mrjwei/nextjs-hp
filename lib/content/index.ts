@@ -22,6 +22,8 @@ export type WorkTrack =
   | "security"
   | "research"
 
+export type ProjectTier = "flagship" | "lab"
+
 export type TMetadata = {
   title: string
   publishedAt: string
@@ -41,6 +43,10 @@ export type TMetadata = {
   // Positioning-as-data content knobs (see docs/publish.md, "Project frontmatter").
   // Marks the post that represents its project on cards (see groupProjects).
   lead?: boolean
+  tier?: ProjectTier
+  heroImage?: string
+  heroAlt?: string
+  metricPills?: string[]
   track?: WorkTrack
   draft?: boolean
   // Stand-in for a post that's announced but not written yet (e.g. a later part
@@ -114,6 +120,8 @@ const dateSchema = z
     message: "Invalid date string",
   })
 
+const projectTierSchema = z.enum(["flagship", "lab"])
+
 const workTrackSchema = z.enum([
   "transformation",
   "ai-engineering",
@@ -138,6 +146,10 @@ const baseFrontmatterSchema = z.object({
   partOfTitle: z.string().min(1).optional(),
   partNumber: z.number().int().positive().optional(),
   lead: z.boolean().optional(),
+  tier: projectTierSchema.optional(),
+  heroImage: z.string().optional(),
+  heroAlt: z.string().optional(),
+  metricPills: z.array(z.string().min(1)).max(3).optional(),
   track: workTrackSchema.optional(),
   draft: z.boolean().optional(),
   placeholder: z.boolean().optional(),
@@ -441,9 +453,20 @@ function byNewest(a: TContentMeta, b: TContentMeta) {
 
 export { getPostHref, getProjectSlug, getProjectHref, getProjectPostHref }
 
+const RETIRED_PROJECT_IDS = new Set(["Interlixir", "Strobe"])
+const FLAGSHIP_PROJECT_IDS = new Set([
+  "ManualProof",
+  "FuelDelivery",
+  "UIUX",
+  "WAmazing",
+  "LingoBun",
+  "DEN",
+])
+
 export type TProject = {
   id: string
   slug: string
+  tier: ProjectTier
   // The post that represents the project on cards: the one marked `lead`
   // (typically its overview), else the most recent that isn't a placeholder.
   lead: TContentMeta
@@ -456,7 +479,9 @@ export type TProject = {
 // first by each project's most recent post (same order as /posts).
 export function groupProjects(items: TContentMeta[]): TProject[] {
   const byId = new Map<string, TContentMeta[]>()
-  for (const item of items.filter((i) => isProject(i.metadata)).sort(byNewest)) {
+  for (const item of items
+    .filter((i) => isProject(i.metadata) && !RETIRED_PROJECT_IDS.has(i.metadata.project!))
+    .sort(byNewest)) {
     const id = item.metadata.project!
     if (!byId.has(id)) byId.set(id, [])
     byId.get(id)!.push(item)
@@ -466,9 +491,13 @@ export function groupProjects(items: TContentMeta[]): TProject[] {
       posts.find((p) => p.metadata.lead) ??
       posts.find((p) => !p.metadata.placeholder) ??
       posts[0]
+    const explicitTier = posts.find((p) => p.metadata.tier)?.metadata.tier
+    const tier: ProjectTier =
+      explicitTier ?? (FLAGSHIP_PROJECT_IDS.has(id) ? "flagship" : "lab")
     return {
       id,
       slug: getProjectSlug(id),
+      tier,
       lead,
       items: [lead, ...posts.filter((p) => p !== lead)],
       track: posts.find((p) => p.metadata.track)?.metadata.track,

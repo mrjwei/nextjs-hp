@@ -42,6 +42,13 @@ function applyFilterToDom(track: string | null) {
     const value = el.getAttribute("data-work-track") || ""
     el.classList.toggle("hidden", !(!track || value === track))
   }
+  const sections = Array.from(
+    document.querySelectorAll<HTMLElement>("[data-project-tier]")
+  )
+  for (const section of sections) {
+    const visibleInTier = section.querySelectorAll("[data-work-track]:not(.hidden)").length
+    section.classList.toggle("hidden", visibleInTier === 0)
+  }
 }
 
 function parseTrackFromSearch(search: string): string | null {

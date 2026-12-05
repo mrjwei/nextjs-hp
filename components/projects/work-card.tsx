@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import clsx from "clsx"
 import { Files } from "lucide-react"
 import { TrackedLink } from "@/components/layout/tracked-link"
@@ -19,6 +20,11 @@ export function WorkCard({
   lang = "en",
   href: hrefOverride,
   articleCount,
+  variant = "default",
+  thumbnail,
+  thumbnailAlt,
+  metricPills,
+  scopeBadge,
   className,
   wrapperProps,
 }: {
@@ -28,6 +34,11 @@ export function WorkCard({
   // the project page and shows how many posts it covers.
   href?: string
   articleCount?: number
+  variant?: "default" | "flagship" | "lab"
+  thumbnail?: string
+  thumbnailAlt?: string
+  metricPills?: string[]
+  scopeBadge?: string
   className?: string
   wrapperProps?: React.HTMLAttributes<HTMLDivElement> & {
     [key: `data-${string}`]: string | undefined
@@ -50,6 +61,9 @@ export function WorkCard({
   const year = Number.isNaN(parsedYear) ? "" : String(parsedYear)
   const eyebrow = [industry, year].filter(Boolean).join(" · ")
   const resultLine = result || summary
+  const isFlagship = variant === "flagship"
+  const isLab = variant === "lab"
+  const pillsToShow = isFlagship && metricPills?.length ? metricPills.slice(0, 3) : []
 
   return (
     <div
@@ -73,33 +87,92 @@ export function WorkCard({
         eventName="work_card_click"
         eventParams={{ slug: work.slug, title }}
       >
-        <div className="flex flex-1 flex-col justify-between p-6">
-          <div className={clsx({ "pr-20": project })}>
-            <span className="eyebrow">{eyebrow}</span>
-            <h3 className="mt-2 mb-2 text-lg font-semibold leading-normal text-[var(--text-strong)] transition-colors group-hover:text-[var(--accent-text)]">
+        {isFlagship && (
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-t-lg border-b border-[var(--border-subtle)] bg-[var(--surface-sunken)]">
+            {thumbnail ? (
+              <Image
+                src={thumbnail}
+                alt={thumbnailAlt || title}
+                fill
+                sizes="(min-width: 768px) 50vw, 100vw"
+                className="object-cover object-top transition-transform duration-300 ease-[var(--ease-out)] group-hover:scale-[1.02]"
+              />
+            ) : (
+              <div className="flex h-full w-full items-end p-6">
+                <span className="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
+                  {project ?? title}
+                </span>
+              </div>
+            )}
+          </div>
+        )}
+
+        <div
+          className={clsx(
+            "flex flex-1 flex-col justify-between",
+            isLab ? "p-5" : "p-6"
+          )}
+        >
+          <div className={clsx({ "pr-20": project && !isFlagship })}>
+            <div className="flex flex-wrap items-center gap-2">
+              {eyebrow && <span className="eyebrow">{eyebrow}</span>}
+              {isLab && scopeBadge && (
+                <Badge tone="neutral" className="px-2 py-0.5 text-[11px]">
+                  {scopeBadge}
+                </Badge>
+              )}
+            </div>
+            <h3
+              className={clsx(
+                "mt-2 mb-2 font-semibold leading-normal text-[var(--text-strong)] transition-colors group-hover:text-[var(--accent-text)]",
+                isFlagship ? "text-xl" : "text-lg"
+              )}
+            >
               {title}
             </h3>
-            <p className="mb-4 text-base leading-6 text-[var(--text-strong)]">
+            <p
+              className={clsx(
+                "text-[var(--text-strong)]",
+                isLab ? "mb-3 text-sm leading-6 line-clamp-3" : "mb-4 text-base leading-6"
+              )}
+            >
               {resultLine}
             </p>
           </div>
-          {stack?.length || showArticleCount ? (
-            <div className="flex items-end justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-2">
-                {stack?.slice(0, 4).map((item) => (
-                  <span
-                    key={item}
-                    className="rounded-full border border-[var(--border-subtle)] px-2 py-0.5 text-xs font-medium text-[var(--text-muted)]"
-                  >
-                    {item}
-                  </span>
-                ))}
-              </div>
-              {showArticleCount && (
-                <Badge tone="accent" className="ml-auto shrink-0 whitespace-nowrap">
-                  <Files aria-hidden className="size-3.5" />
-                  {articleCountLabel[lang](articleCount)}
-                </Badge>
+
+          {pillsToShow.length > 0 || stack?.length || showArticleCount ? (
+            <div className="flex flex-col gap-3 pt-1">
+              {pillsToShow.length > 0 && (
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {pillsToShow.map((pill) => (
+                    <span
+                      key={pill}
+                      className="rounded-full border border-[var(--accent-border)] bg-[var(--accent-subtle)] px-2.5 py-0.5 text-xs font-medium text-[var(--accent-text)]"
+                    >
+                      {pill}
+                    </span>
+                  ))}
+                </div>
+              )}
+              {(stack?.length || showArticleCount) && (
+                <div className="flex items-end justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-2">
+                    {stack?.slice(0, isLab ? 3 : 4).map((item) => (
+                      <span
+                        key={item}
+                        className="rounded-full border border-[var(--border-subtle)] px-2 py-0.5 text-xs font-medium text-[var(--text-muted)]"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                  {showArticleCount && (
+                    <Badge tone="accent" className="ml-auto shrink-0 whitespace-nowrap">
+                      <Files aria-hidden className="size-3.5" />
+                      {articleCountLabel[lang](articleCount)}
+                    </Badge>
+                  )}
+                </div>
               )}
             </div>
           ) : null}

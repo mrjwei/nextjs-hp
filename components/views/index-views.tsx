@@ -175,6 +175,8 @@ export function ProjectsIndexView({ lang }: { lang: Lang }) {
   // One card per project; projects spanning several posts link to their
   // own page (/projects/[project]).
   const projects = groupProjects(getAllSortedWritings(lang))
+  const flagshipProjects = projects.filter((p) => p.tier === "flagship")
+  const labProjects = projects.filter((p) => p.tier === "lab")
   const tracks = getWorkTrackFacets(projects)
 
   return (
@@ -201,11 +203,62 @@ export function ProjectsIndexView({ lang }: { lang: Lang }) {
       ) : (
         <>
           <WorkTrackFilter tracks={tracks} totalCount={projects.length} lang={lang} />
-          <div className="grid grid-cols-12 gap-y-8 md:gap-8">
-            {projects.map((project) => (
-              <ProjectCard key={project.id} project={project} lang={lang} />
-            ))}
-          </div>
+
+          {flagshipProjects.length > 0 && (
+            <section data-project-tier="flagship" aria-labelledby="projects-tier-flagship">
+              <div className="mb-6">
+                <h2
+                  id="projects-tier-flagship"
+                  className="text-2xl font-semibold tracking-tight text-[var(--text-strong)]"
+                >
+                  {t.tier1Title}
+                </h2>
+                <p className="mt-1 text-sm text-[var(--text-muted)]">
+                  {t.tier1Description}
+                </p>
+              </div>
+              <div className="grid grid-cols-12 gap-y-8 md:gap-8">
+                {flagshipProjects.map((project) => (
+                  <ProjectCard
+                    key={project.id}
+                    project={project}
+                    lang={lang}
+                    variant="flagship"
+                  />
+                ))}
+              </div>
+            </section>
+          )}
+
+          {labProjects.length > 0 && (
+            <section
+              data-project-tier="lab"
+              aria-labelledby="projects-tier-lab"
+              className={flagshipProjects.length > 0 ? "mt-16 pt-12 border-t border-[var(--border-subtle)]" : undefined}
+            >
+              <div className="mb-6">
+                <h2
+                  id="projects-tier-lab"
+                  className="text-2xl font-semibold tracking-tight text-[var(--text-strong)]"
+                >
+                  {t.tier2Title}
+                </h2>
+                <p className="mt-1 text-sm text-[var(--text-muted)]">
+                  {t.tier2Description}
+                </p>
+              </div>
+              <div className="grid grid-cols-12 gap-6">
+                {labProjects.map((project) => (
+                  <ProjectCard
+                    key={project.id}
+                    project={project}
+                    lang={lang}
+                    variant="lab"
+                  />
+                ))}
+              </div>
+            </section>
+          )}
         </>
       )}
     </div>
