@@ -69,8 +69,8 @@ Start **Step 0** and **Step 1** immediately; only the items marked **Needs input
   - [x] Replace stale "cryptography" copy in `/posts` subtitle with `"AI interaction design, Design in Git, human-in-the-loop systems, and AI evaluation notes"` (and matching JA copy in `lib/i18n/dictionaries.ts`).
   - [x] Standardize DEN Inc. staff count across `/`, `/ja`, `/about`, and `/ja/about` using confirmed `DEN_STAFF_COUNT`.
 - **Tasks (1B — Automated smoke tests):**
-  - [ ] Add `tests/routes-smoke.spec.ts` (Playwright or existing test runner) discovering all active EN & JA `/projects/*` and `/posts/*` routes, asserting HTTP 200, zero uncaught console/hydration errors, zero `0`-count filter pills, accurate "All / すべて" count, and EN/JA flagship parity.
-  - [ ] Add `npm run test:smoke` to `package.json` and verify green run.
+  - [x] Add `tests/routes-smoke.spec.ts` (Playwright or existing test runner) discovering all active EN & JA `/projects/*` and `/posts/*` routes, asserting HTTP 200, zero uncaught console/hydration errors, zero `0`-count filter pills, accurate "All / すべて" count, and EN/JA flagship parity.
+  - [x] Add `npm run test:smoke` to `package.json` and verify green run.
 - **Verification:** Zero console/hydration errors; 1440px + 390px screenshots of fixed routes; category-filter recording on `/projects` and `/ja/projects`; green `test:smoke` + build.
 
 ---
